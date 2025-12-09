@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Units 1 & 2: MW Vocabulary Builder - Combined Study</title>
+    <!-- 引入 Google Fonts 和 FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #fbfbf6;
+            --text-main: #4a4a4a;
+            --text-secondary: #8b8b8b;
+            --primary-color: #ffb7b2; /* 柔和的珊瑚粉 */
+            --secondary-color: #e2f0cb; /* 柔和的抹茶绿 */
+            --accent-color: #c7ceea; /* 柔和的淡紫 */
+            --card-bg: #ffffff;
+            --shadow-light: -6px -6px 12px #ffffff;
+            --shadow-dark: 6px 6px 12px #e6e6e6;
+            --radius: 20px;
+            --font-en: 'Nunito', sans-serif;
+            --font-cn: 'Noto Sans SC', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-en);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* 布局容器 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部导航 */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff9aa2;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .subtitle {
+            font-family: var(--font-cn);
+            color: var(--text-secondary);
+        }
+
+        /* --- 单元切换菜单 --- */
+        .unit-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .unit-btn {
+            background: var(--accent-color);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #5d6694;
+            cursor: pointer;
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .unit-btn.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: inset 3px 3px 6px #e0928e, inset -3px -3px 6px #ffc7c4;
+            transform: scale(1.05);
+        }
+
+        /* 导航菜单 - 奶油按钮风格 */
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            border: none;
+            background: var(--card-bg);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            box-shadow: var(--shadow-dark), var(--shadow-light);
+            transition: all 0.3s ease;
+            font-family: var(--font-en);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            color: #ff9aa2;
+        }
+
+        .nav-btn.active {
+            box-shadow: inset 4px 4px 8px #e6e6e6, inset -4px -4px 8px #ffffff;
+            color: #ff9aa2;
+        }
+
+        /* 内容区域通用样式 */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 单词学习部分 (Vocabs) --- */
+        .root-section {
+            margin-bottom: 50px;
+        }
+
+        .root-header {
+            background: var(--secondary-color);
+            padding: 20px 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .root-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #5f8d4e;
+        }
+
+        .root-desc-box {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #88b349;
+        }
+
+        .root-desc {
+            font-family: var(--font-en);
+            color: #4b6b3e;
+            line-height: 1.6;
+            margin-right: 15px;
+        }
+
+        .tts-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #666;
+            box-shadow: 3px 3px 6px #d1d1d1, -3px -3px 6px #ffffff;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        .tts-btn:active {
+            box-shadow: inset 2px 2px 4px #d1d1d1, inset -2px -2px 4px #ffffff;
+        }
+
+        .word-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 8px 8px 15px #e6e6e6, -8px -8px 15px #ffffff;
+            border-left: 8px solid var(--primary-color);
+            transition: transform 0.2s;
+        }
+
+        .word-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 10px 10px 20px #e6e6e6, -10px -10px 20px #ffffff;
+        }
+
+        .word-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #ffb7b2;
+            padding-bottom: 10px;
+        }
+
+        .word-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #333;
+        }
+
+        .word-cn {
+            font-family: var(--font-cn);
+            font-size: 1.2rem;
+            color: #ff6b6b;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+
+        .definition-box {
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-style: italic;
+            color: #555;
+            border: 1px solid #eee;
+        }
+
+        .example-block, .explanation-block {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .example-block {
+            background: #f5f8ff;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .explanation-block {
+            background: #fffcf5;
+            border-left: 4px solid #f9e2ae;
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .content-text {
+            color: #4a4a4a;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .content-cn {
+            font-family: var(--font-cn);
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px dotted #ccc;
+            padding-top: 5px;
+            margin-top: 10px;
+        }
+
+        /* --- Flashcards --- */
+        .flashcard-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 400px;
+            justify-content: center;
+        }
+
+        .flashcard {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow-dark), var(--shadow-light);
+            border-radius: var(--radius);
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .flashcard-front {
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        .flashcard-back {
+            background-color: #ffb7b2;
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .fc-controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .fc-btn {
+            background: var(--card-bg);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #555;
+            box-shadow: 5px 5px 10px #d1d1d1, -5px -5px 10px #ffffff;
+            transition: all 0.2s;
+        }
+        
+        .fc-btn:active {
+             box-shadow: inset 3px 3px 6px #d1d1d1, inset -3px -3px 6px #ffffff;
+        }
+
+        /* --- 练习题 (Practice) --- */
+        .quiz-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow-dark);
+            margin-bottom: 30px;
+        }
+
+        .quiz-card h4 {
+            color: #ff9aa2;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #ffb7b2;
+            padding-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: #f4f4f4;
+            border: 2px solid transparent;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            box-shadow: 2px 2px 5px #d1d1d1;
+        }
+
+        .option-btn:hover {
+            background: #e8e8e8;
+            box-shadow: 1px 1px 3px #d1d1d1;
+        }
+
+        .option-btn.correct {
+            background: #e2f0cb;
+            border-color: #88b349;
+            color: #3e5c16;
+            box-shadow: inset 2px 2px 4px #c1d1a9;
+        }
+
+        .option-btn.wrong {
+            background: #ffdeda;
+            border-color: #ff6b6b;
+            color: #8a1c1c;
+            box-shadow: inset 2px 2px 4px #e0c5c3;
+        }
+
+        .option-btn[disabled] {
+            cursor: default;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-family: var(--font-en);
+            box-shadow: inset 3px 3px 6px #d1d1d1, inset -3px -3px 6px #ffffff;
+            transition: border-color 0.3s;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            background: #fff;
+            box-shadow: inset 1px 1px 3px #d1d1d1;
+        }
+
+        /* Matching Game Styles */
+        .matching-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 48%;
+            min-width: 200px;
+        }
+        .match-item {
+            padding: 12px;
+            background: #f8f8f8;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            box-shadow: 3px 3px 6px #ddd;
+            font-weight: 500;
+        }
+        .match-item.selected {
+            border-color: var(--primary-color);
+            background: #fff0f0;
+            box-shadow: inset 1px 1px 3px #ffb7b2;
+        }
+        .match-item.matched {
+            background: #e2f0cb;
+            opacity: 0.8;
+            cursor: default;
+            border-color: #88b349;
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .nav-menu { gap: 10px; }
+            .nav-btn { padding: 10px 15px; font-size: 0.9rem; }
+            .match-col { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 id="unit-title">Merriam-Webster's Vocabulary Builder</h1>
+
+        <!-- UNIT SELECTOR -->
+        <div class="unit-selector">
+            <button id="unit1-btn" class="unit-btn active" onclick="switchUnit(1)"><i class="fas fa-lightbulb"></i> Unit 1</button>
+            <button id="unit2-btn" class="unit-btn" onclick="switchUnit(2)"><i class="fas fa-brain"></i> Unit 2</button>
+            <button id="unit3-btn" class="unit-btn" onclick="switchUnit(3)"><i class="fas fa-rocket"></i> Unit 3</button>
+        </div>
+        
+        <div class="nav-menu">
+            <button id="vocabs-btn" class="nav-btn active" onclick="showSection('vocabs')">
+                <i class="fas fa-book-open"></i> Vocabs
+            </button>
+            <button id="flashcards-btn" class="nav-btn" onclick="showSection('flashcards')">
+                <i class="fas fa-layer-group"></i> Flashcards
+            </button>
+            <button id="practice-btn" class="nav-btn" onclick="showSection('practice')">
+                <i class="fas fa-pen-to-square"></i> Exercises
+            </button>
+        </div>
+    </header>
+
+    <!-- VOCABULARY SECTION -->
+    <div id="vocabs" class="section active">
+        <div id="vocab-content">
+            <!-- JS will inject content here -->
+        </div>
+    </div>
+
+    <!-- FLASHCARDS SECTION -->
+    <div id="flashcards" class="section">
+        <div class="flashcard-container">
+            <div class="flashcard" onclick="flipCard(this)">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <h2 style="font-size: 2.5rem; color: #4a4a4a;" id="fc-word">Word</h2>
+                        <p style="color: #888;">(点击翻面)</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <h3 id="fc-cn" style="font-family: var(--font-cn); font-size: 1.5rem;">中文释义</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fc-controls">
+                <button class="fc-btn" onclick="prevCard()"><i class="fas fa-arrow-left"></i> 上一个</button>
+                <span id="fc-counter" style="align-self: center; font-weight: bold; color: #666;">1 / 32</span>
+                <button class="fc-btn" onclick="nextCard()">下一个 <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRACTICE SECTION -->
+    <div id="practice" class="section">
+        <h2>USING THE WORDS</h2>
+        <div id="quiz-container">
+            <!-- Quizzes injected by JS -->
+        </div>
+    </div>
+
+    <footer>
+        基于《Merriam-Webster's Vocabulary Builder》 内容 | 学习由 Gemini 驱动
+    </footer>
+</div>
+
+<script>
+    // --- DATA SOURCE (Combined Unit 1 and Unit 2) ---
+    const allUnitData = {
+        1: {
+            title: "Merriam-Webster's Vocabulary Builder",
+            data: [
+                {
+                    root: "BENE",
+                    rootMeaning: `BENE is Latin for “well.” A benefit is a good result or effect. Something beneficial produces good results or effects. The Latin root can be heard in other languages as well: “Good!” or “Fine!” in Spanish is “Bueno!”; in French, it's “Bon!”; and in Italian, just say “Bene!”`,
+                    rootCn: "BENE 在拉丁语中意为“好”。A benefit 指好的结果或影响。Something beneficial 的事物会产生好的结果或影响。这个拉丁词根在其他语言中也有体现：西班牙语中的“Good!”或“Fine!”是“Bueno!”；法语中是“Bon!”；意大利语中则是“Bene!”。",
+                    words: [
+                        { word: "benediction", pronunciation: "/ˌben-ə-ˈdik-shən/", definition: "A prayer that asks for God's blessing, especially a prayer that concludes a worship service.", cn: "祝福；（尤指礼拜结束时的）祈求上帝赐福的祷告", sentence: "The moment the bishop had finished his benediction, she squeezed quickly out of her row and darted out the cathedral's side entrance.", sentenceCn: "主教一做完祝福祷告，她就迅速挤出座位，从大教堂的侧门溜走了。", explanation: "In benediction, the bene root is joined by another Latin root, dictio, 'speaking' (see DICT), so the word's meaning becomes something like 'well-wishing.' Perhaps the best-known benediction is the so-called Aaronic Benediction from the Bible, which begins, 'May the Lord bless you and keep you.' An important section of the Catholic Mass was traditionally known as the Benedictus, after its first word (meaning 'blessed'). It was St. Benedict who organized the first Christian monasteries; many Christians have been baptized Benedict in his honor, and 16 popes have taken it as their papal name.", explanationCn: "在 benediction 中，词根 bene 与另一个拉丁词根 dictio（意为“说话”，参见 DICT）结合，因此该词的含义更接近于“美好的祝愿”。也许最广为人知的祝福是出自《圣经》的所谓“亚伦祝福”，它以“愿主赐福给你，保护你”开头。天主教弥撒中的一个重要部分传统上被称为“本笃歌”（Benedictus），这是取自其首个词汇（意为“蒙福的”）。正是圣本笃（St. Benedict）组织了首批基督教修道院；为纪念他，许多基督徒以本笃为名受洗，且有十六位教皇曾选用此名作为他们的教皇名。" },
+                        { word: "benefactor", pronunciation: "/ˈben-ə-ˌfak-tər/", definition: "Someone who helps another person or group, especially by giving money.", cn: "恩人；捐助者", sentence: "An anonymous benefactor had given $15 million to establish an ecological institute at the university.", sentenceCn: "一位匿名的捐助者捐赠了1500万美元，用于在该大学建立一个生态研究所。", explanation: "A benefactor may be involved in almost any field. One may endow a scholarship fund; another may give money to expand a library; still another may leave a generous sum to a hospital in her will. And those who receive help from a benefactor are known as beneficiaries.", explanationCn: "捐助者可能涉及几乎任何领域。有人可能捐赠奖学金基金；有人可能出资扩建图书馆；还有人可能在遗嘱中留给医院一笔巨款。而那些接受捐助者帮助的人则被称为受益人。" },
+                        { word: "beneficiary", pronunciation: "/ˌben-ə-ˈfi-shē-ˌer-ē/", definition: "A person or organization that benefits or is expected to benefit from something, especially one that receives money or property when someone dies.", cn: "受益人；受惠者", sentence: "Living in a trailer in near-poverty, she received word in the mail that her father had died, naming her as the sole beneficiary of his life-insurance policy.", sentenceCn: "她住在近乎贫困的拖车里，收到了邮件通知，得知她父亲去世了，并指定她为他的人寿保险单的唯一受益人。", explanation: "Beneficiary is often used in connection with life insurance, but it shows up in many other contexts as well. A college may be the beneficiary of a private donation. Your uncle's will may make a church his sole beneficiary. Anyone whose life is benefited by some kind act is a beneficiary.", explanationCn: "受益人一词常与人寿保险联系在一起，但也出现在许多其他语境中。大学可能是私人捐赠的受益者。你叔叔的遗嘱可能会指定教会为他的唯一受益人。任何生活因某种善举而受益的人都是受益人。" },
+                        { word: "benevolence", pronunciation: "/bə-ˈnev-ə-ləns/", definition: "Kindness, generosity.", cn: "仁慈；善行；乐善好施", sentence: "In those financially desperate years, the young couple was saved only by the benevolence of her elderly great-uncle.", sentenceCn: "在那些经济拮据的岁月里，这对年轻夫妇仅靠她年迈的曾叔父的仁慈才得以渡过难关。", explanation: "Part of benevolence comes from the Latin root meaning 'wish.' The novels of Charles Dickens often include a benevolent figure who rescues the main characters at some point—Mr. Brownlow in Oliver Twist, Abel Magwitch in David Copperfield. Benevolent also describes an organization whose goal is to do good.", explanationCn: "Benevolence 的一部分来自拉丁词根，意为“愿望”。查尔斯·狄更斯的小说中经常包含一位仁慈的人物，在某个时刻拯救主角——如《雾都孤儿》中的布朗洛先生，《大卫·科波菲尔》中的阿贝尔·马格维奇。Benevolent 也描述了以行善为目标的组织。" }
+                    ]
+                },
+                {
+                    root: "AM",
+                    rootMeaning: `AM comes from the Latin verb amare, “to love.” The French word for “love,” amour, comes from the same root.`,
+                    rootCn: "AM 来自拉丁动词 amare，意为“爱”。法语中“爱”一词 amour 也源于同一个词根。",
+                    words: [
+                        { word: "amicable", pronunciation: "/ˈa-mi-kə-bəl/", definition: "Friendly, peaceful.", cn: "友好的；和睦的", sentence: "Their relations with their in-laws were generally amicable, despite some bickering during the holidays.", sentenceCn: "尽管在假期期间有些争吵，他们与岳父母/婆家的关系总体上是友好的。", explanation: "Amicable often describes relations between two groups, or especially two nations—for example, the United States and Canada, which are proud of sharing the longest unguarded border in the world. Amicable can describe a divorce when there is no bad feeling between the couple.", explanationCn: "Amicable 通常描述两个群体之间的关系，特别是两个国家之间的关系——例如，美国和加拿大，它们为拥有世界上最长的无防卫边界而感到自豪。当夫妻之间没有恶意时，Amicable 也可用来描述离婚。" },
+                        { word: "enamored", pronunciation: "/in-ˈa-mərd/", definition: "Charmed or fascinated; inflamed with love.", cn: "迷恋的；倾心的；着迷的", sentence: "Rebecca quickly became enamored of the town's rustic surroundings, its slow pace, and its eccentric characters.", sentenceCn: "丽贝卡很快就迷恋上了这个小镇的乡村环境、慢节奏和古怪的人物。", explanation: "Computer hackers are always enamored of their new programs and games. Millions of readers have found themselves enamored with Jane Austen's novels. And Romeo and Juliet were, of course, utterly enamored of each other. The word is generally followed by of or with.", explanationCn: "电脑黑客总是迷恋他们的新程序和游戏。数百万读者发现自己迷恋简·奥斯汀的小说。当然，罗密欧与朱丽叶彼此深深迷恋。这个词后面通常接 of 或 with。" },
+                        { word: "amorous", pronunciation: "/ˈa-mə-rəs/", definition: "Having or showing strong feelings of attraction or love.", cn: "多情的；示爱的；充满爱意的", sentence: "It turned out that the amorous Congressman had gotten his girlfriend a good job and was paying for her apartment.", sentenceCn: "结果发现这位多情的国会议员给他的女朋友找了一份好工作，并且支付了她的公寓租金。", explanation: "A couple smooching on a park bench could be called amorous, or a young married couple who are always hugging and kissing. But the word is often used a bit sarcastically, to suggest an excessive show of love or attraction. In this book, amorous is a synonym for loving, but that loving may be either good or bad.", explanationCn: "在公园长椅上亲吻的一对情侣可以被称为 amorous，或者一对总是拥抱亲吻的年轻已婚夫妇。但这个词常带有讽刺意味，暗示过度展示爱意或吸引力。在这本书中，amorous 是 loving 的同义词，但这种爱意可能是好的，也可能是不好的。" },
+                        { word: "paramour", pronunciation: "/ˈpar-ə-ˌmu̇r/", definition: "A lover, often secret, not allowed by law or custom.", cn: "（尤指已婚者的）情人；秘密恋人", sentence: "He had been coming to the house for two years before her brothers realized that he was actually the paramour of their shy and withdrawn sister.", sentenceCn: "他到他们家来已经两年了，她的哥哥们才意识到他实际上是他们害羞内向妹妹的情人。", explanation: "Paramour came to English from French (a language based on Latin). Since par amour meant 'through love,' it implies a relationship based solely on love, often physical love, rather than on social custom. Although the word has been around for eight centuries, it continues to be used mostly in connection with a married person's extramarital affair.", explanationCn: "Paramour 从法语（一种基于拉丁语的语言）传入英语。由于 par amour 意为“通过爱”，它暗示了一种纯粹基于爱（通常是肉体之爱），而非社会习俗的关系。尽管这个词已经存在了八个世纪，但它仍然主要用于描述已婚人士的婚外情。" }
+                    ]
+                },
+                {
+                    root: "BELL",
+                    rootMeaning: `BELL comes from the Latin word for “war.” Bellona was the Roman goddess of war.`,
+                    rootCn: "BELL 来自拉丁语“战争”一词。贝罗娜（Bellona）是罗马的战争女神。",
+                    words: [
+                        { word: "antebellum", pronunciation: "/ˌan-ti-ˈbel-əm/", definition: "Existing before a war, especially before the American Civil War (1861–65).", cn: "战前的（尤指美国南北战争之前）", sentence: "When World War I was over, the French nobility found it impossible to return to their extravagant antebellum way of life.", sentenceCn: "第一次世界大战结束后，法国贵族发现不可能回到他们战前奢侈的生活方式。", explanation: "The Latin word ante means 'before.' Antebellum often summons up images of ease, elegance, and entertainment that disappeared in the postwar years. In the American South, the antebellum way of life depended on a social structure based on slavery.", explanationCn: "拉丁词 ante 意为“之前”。Antebellum 常唤起人们对战后消失的安逸、优雅和娱乐的印象。在美国南部，战前的生活方式依赖于建立在奴隶制基础上的社会结构。" },
+                        { word: "bellicose", pronunciation: "/ˈbel-i-ˌkōs/", definition: "Warlike, aggressive, quarrelsome.", cn: "好战的；好斗的", sentence: "The more bellicose party always got elected whenever there was tension along the border.", sentenceCn: "每当边界出现紧张局势时，那个更加好战的政党总是能当选。", explanation: "Since bellicose describes an attitude that hopes for actual war, the word is generally applied to nations and their leaders. In the 20th century, it was commonly used to describe such figures as Kaiser Wilhelm and Benito Mussolini. A bellicose nation doesn't merely prepare for war; it practically invites it.", explanationCn: "由于 bellicose 描述了一种渴望实际战争的态度，该词通常用于国家及其领导人。在20世纪，它常被用来描述像威廉皇帝和贝尼托·墨索里尼这样的人物。一个好战的国家不仅仅是备战；它简直是在邀请战争。" },
+                        { word: "belligerence", pronunciation: "/bə-ˈlij-rəns/", definition: "Aggressiveness, combativeness.", cn: "好战性；斗争性；交战状态", sentence: "The belligerence in Turner's voice told them that the warning was a serious threat.", sentenceCn: "特纳声音中的好战性告诉他们，这个警告是一个严重的威胁。", explanation: "Unlike bellicose, the word belligerence can be used at every level from the personal to the global. Belligerent is even a noun; the terrible war in the Congo involved seven nations as belligerents. And the word belligerency is sometimes used to mean the condition of being at war.", explanationCn: "与 bellicose 不同，belligerence 一词可用于从个人到全球的各个层面。Belligerent 甚至可以用作名词；刚果的可怕战争涉及七个国家作为交战方（belligerents）。而且 belligerency 一词有时也指处于战争状态。" },
+                        { word: "rebellion", pronunciation: "/ri-ˈbel-yən/", definition: "Open defiance and opposition, sometimes armed, to a person or thing in authority.", cn: "叛乱；反抗；反抗行为", sentence: "A student rebellion that afternoon in Room 13 resulted in the new substitute teacher racing out of the building in tears.", sentenceCn: "那天下午13号教室的学生反抗导致新来的代课老师哭着跑出了大楼。", explanation: "Plenty of teenagers rebel against their parents in all kinds of ways. But a rebellion usually involves a group. Armed rebellions are usually put down by a country's armed forces. The American Civil War was called the Great Rebellion by some people in the North. Rebellion's Latin roots are re, 'again,' and bellum, 'war,' so a rebellion is basically a renewal of fighting.", explanationCn: "许多青少年以各种方式反抗父母。但叛乱通常涉及一个群体。武装叛乱通常会被国家的武装部队镇压。美国内战曾被北方的一些人称为“大叛乱”。Rebellion 的拉丁词根是 re（“再次”）和 bellum（“战争”），因此叛乱基本上是战斗的重新开始。" }
+                    ]
+                },
+                {
+                    root: "PAC",
+                    rootMeaning: `PAC is related to the Latin words for “agree” and “peace.” The Pacific Ocean, the world’s largest, got its name from the Latin word because it seemed so calm and peaceful to the European explorers who first sailed on it.`,
+                    rootCn: "PAC 与拉丁语中“同意”和“和平”的词汇相关。太平洋（Pacific Ocean）是世界上最大的海洋，它的名字来源于拉丁语，因为它对于首次航行其上的欧洲探险家来说显得如此平静与和平。",
+                    words: [
+                        { word: "pacify", pronunciation: "/ˈpa-sə-ˌfī/", definition: "(1) To soothe anger or agitation. (2) To subdue by armed action.", cn: "抚慰；平定；使安静", sentence: "It took the police hours to pacify the angry demonstrators.", sentenceCn: "警察花了数小时才安抚了愤怒的示威者。", explanation: "Someone stirred up by a strong emotion can usually be pacified by some kind words. Unhappy babies are often given a rubber pacifier. During the Vietnam War, pacification meant using armed force to drive out the enemy.", explanationCn: "被强烈情绪激动的人通常可以通过好言相劝来安抚。不快乐的婴儿通常会被给一个橡胶奶嘴（pacifier）。在越南战争期间，平定（pacification）意味着使用武力驱逐敌人。" },
+                        { word: "pacifist", pronunciation: "/ˈpa-sə-fist/", definition: "A person opposed to war or violence, especially someone who refuses to bear arms or to fight, on moral or religious grounds.", cn: "和平主义者；反对战争和暴力的人", sentence: "Her grandfather had fought in the Marines in World War II, but in his later years he had become almost a pacifist.", sentenceCn: "她的祖父曾在二战中在海军陆战队服役，但在晚年，他几乎成了一名和平主义者。", explanation: "The Quakers and the Jehovah's Witnesses are pacifist religious groups. Pacifists believe that the settlement of differences and disputes should always be achieved by peaceful means. Refusing to fight ever, for any reason, calls for strong faith in one's own moral or religious convictions.", explanationCn: "贵格会和耶和华见证人是和平主义宗教团体。和平主义者认为，分歧和争端的解决应始终通过和平方式实现。无论出于任何原因，都拒绝战斗，需要对自己道德或宗教信念的坚定信仰。" },
+                        { word: "pact", pronunciation: "/ˈpakt/", definition: "An agreement between two or more people or groups; a treaty.", cn: "条约；协定；契约", sentence: "The girls made a pact never to reveal what had happened on that terrifying night.", sentenceCn: "女孩们立下了一个契约，绝不透露那个可怕的夜晚发生的事情。", explanation: "Pact has 'peace' at its root because a pact often ends a period of unfriendly relations. The word is generally used in the field of international relations, e.g., an 'arms pact' or 'trade pact'. But it can also be used, as in the example above, for an agreement between individuals.", explanationCn: "Pact 的词根含有“和平”之意，因为协定通常结束一段不友好的关系。该词通常用于国际关系领域，例如“武器协定”（arms pact）或“贸易协定”（trade pact）。但它也可以像上面例子那样，用于个人之间的协议。" },
+                        { word: "pace", pronunciation: "/ˈpā-ˌsē/", definition: "Contrary to the opinion of.", cn: "（拉丁语）尽管...认为；恕我直言（用于表达不同意见）", sentence: "She had only three husbands, pace some Hollywood historians who claim she had as many as six.", sentenceCn: "尽管一些好莱坞历史学家声称她有多达六位丈夫，但恕我直言，她只有三位。", explanation: "This word is used only by intellectuals. It essentially means 'Peace to them (that is, to the people I'm mentioning)—I don't want to start an argument; I just want to correct the facts.' The word is often italicized when written, and generally used for disagreeing with someone who is mentioned in a text.", explanationCn: "这个词通常只有知识分子使用。它的基本意思是“对他们（即我提到的人）保持和平——我不想开始争论；我只想纠正事实。”这个词在书写时通常会斜体，并且通常用于不同意文本中提到的人的观点。" }
+                    ]
+                },
+                {
+                    root: "CRIM",
+                    rootMeaning: `CRIM comes from the Latin word for “fault” or “crime.”`,
+                    rootCn: "CRIM 来自拉丁语，意为“过失”或“犯罪”。",
+                    words: [
+                        { word: "criminalize", pronunciation: "/ˈkrim-ə-nə-ˌlīz/", definition: "To make illegal.", cn: "使...定为犯罪；将...视为非法", sentence: "The state legislature voted to criminalize assisted suicide.", sentenceCn: "州立法机关投票决定将协助自杀定为犯罪。", explanation: "The word criminalize has been especially popular in connection with the drug war. In the 1970s and 1980s, the use of many kinds of drugs was criminalized that had been legal before. And the attempt to criminalize the sale of handguns continues to stir up strong passions.", explanationCn: "Criminalize 一词在禁毒战争中尤为流行。在20世纪70年代和80年代，许多以前合法的毒品的使用被定为犯罪。而试图将手枪销售定为犯罪的努力继续激起强烈的激情。" },
+                        { word: "decriminalize", pronunciation: "/dē-ˈkrim-ə-nə-ˌlīz/", definition: "To do away with legal prohibitions against something.", cn: "使...非刑罪化；使...合法化", sentence: "Many people feel that the U.S. government should decriminalize the use of marijuana, and simply tax it.", sentenceCn: "许多人认为美国政府应该将大麻的使用非刑罪化，只对其征税。", explanation: "Decriminalize is the opposite of criminalize; the de- root means 'away from' or 'undo.' As you can imagine, most states are eager to avoid any decriminalizing measure that might increase the drug problem.", explanationCn: "Decriminalize 是 criminalize 的反义词；de- 词根的意思是“离开”或“撤销”。正如你所想，大多数州都渴望避免任何可能加剧毒品问题的非刑罪化措施。" },
+                        { word: "recrimination", pronunciation: "/ri-ˌkrim-ə-ˈnā-shən/", definition: "An accusation made in return; a counteraccusation.", cn: "反诉；反责；相互指责", sentence: "Their argument was an endless torrent of recriminations; when she accused him of being a liar, he retaliated by calling her a thief.", sentenceCn: "他们的争论是无休止的相互指责；当她指责他是个骗子时，他反驳说她是个小偷。", explanation: "In recrimination, the re- root means 'back' or 'again.' A bitter divorce often begins with the husband's accusation, followed by the wife's angry recrimination, which may lead to his own further recrimination.", explanationCn: "在 recrimination 中，re- 词根的意思是“回”或“再次”。一场痛苦的离婚通常始于丈夫的指控，随后是妻子愤怒的反驳，这可能会导致他自己的进一步反驳。" },
+                        { word: "incriminate", pronunciation: "/in-ˈkrim-ə-ˌnāt/", definition: "To show evidence of involvement in a crime or a fault.", cn: "使...负罪；牵连；证明有罪", sentence: "The fifth amendment to the Constitution says that no person shall be compelled in any criminal case to incriminate himself.", sentenceCn: "宪法第五修正案规定，在任何刑事案件中，任何人不得被迫自证其罪。", explanation: "Incriminate means 'to indicate a crime.' The root in- means 'in' or 'into.' A criminal is always a person involved in a crime. The evidence that incriminates is often spoken of as being incriminating, and the act itself is incrimination.", explanationCn: "Incriminate 的意思是“暗示犯罪”。词根 in- 的意思是“在内”或“进入”。罪犯（criminal）总是卷入犯罪的人。证明有罪的证据通常被称为 incriminating，而这种行为本身是 incrimination。" }
+                    ]
+                },
+                {
+                    root: "PROB",
+                    rootMeaning: `PROB comes from the Latin word for “prove or test.” A probe tests an unknown by investigating it. A person of probity is a person of proven integrity.`,
+                    rootCn: "PROB 来自拉丁语，意为“证明或测试”。Probe 通过调查来测试未知事物。一个具有 probity 的人是具有经受考验的正直品格的人。",
+                    words: [
+                        { word: "approbation", pronunciation: "/ˌa-prə-ˈbā-shən/", definition: "A formal act of approving; praise, usually given with pleasure.", cn: "赞同；认可；（正式的）批准", sentence: "The operetta was first performed in Vienna in 1905 with immediate approbation.", sentenceCn: "这部轻歌剧于1905年在维也纳首次演出，立即获得了赞同。", explanation: "The ap- root is a variant of the ad- root, meaning 'to.' The word is often used in connection with government. A city council's approbation of a zoning change, for example, is usually needed before a project can proceed. The opposite of approbation is disapprobation.", explanationCn: "ap- 词根是 ad- 词根的变体，意为“向”。该词常与政府联系起来。例如，一项项目在进行之前，通常需要市议会对分区变更的批准（approbation）。approbation 的反义词是 disapprobation。" },
+                        { word: "probity", pronunciation: "/ˈprō-bə-tē/", definition: "Absolute honesty and uprightness.", cn: "正直；廉洁；完全诚实", sentence: "The judge's reputation for probity was so well established that no one questioned his handling of the case.", sentenceCn: "这位法官正直的声誉如此牢固，以至于没有人质疑他对案件的处理。", explanation: "The word is almost a synonym for integrity, and is often used in connection with political figures. A congressional committee may be set up to investigate the probity of a cabinet official. The word is generally used in a formal or legal sense.", explanationCn: "这个词几乎是 integrity 的同义词，常用于与政治人物相关的语境中。可能会成立一个国会委员会来调查内阁官员的正直（probity）情况。该词通常用于正式或法律意义上。" },
+                        { word: "reprobate", pronunciation: "/ˈre-prə-ˌbāt/", definition: "A dishonest or immoral person; a scoundrel.", cn: "（常用于幽默）堕落的人；无赖；道德败坏者", sentence: "The old reprobate was caught stealing funds from the charity that he was supposed to be running.", sentenceCn: "这个老无赖被发现在窃取他本该负责管理的慈善机构的资金。", explanation: "The re- root means 'back' or 'again.' To reprobate means 'to condemn' or 'to disapprove of.' In theology, a reprobate is one who is predestined for damnation. The word has a sense of humorous scorn about it that makes it less insulting than words like scum and louse.", explanationCn: "re- 词根的意思是“回”或“再次”。Reprobate 动词意为“谴责”或“不赞成”。在神学中，reprobate 是指注定要受到惩罚的人。这个词带有一种幽默的蔑视感，使得它不像 scum 和 louse 等词那样具有侮辱性。" },
+                        { word: "reproof", pronunciation: "/ri-ˈprüf/", definition: "An expression of disapproval; a rebuke.", cn: "斥责；责备；不赞成的表示", sentence: "The gentle reproof of his father was enough to make him change his ways.", sentenceCn: "他父亲温和的斥责足以让他改过自新。", explanation: "The verb is to reprove, meaning 'to scold.' The word can be used both as a noun and as a verb. Sometimes the reproof is delivered with a kind of mild good humor, but more often it is administered with a stern face and an implied threat. It is one of those words that sounds exactly like what it is.", explanationCn: "动词形式是 reprove，意为“训斥”。这个词可以作为名词和动词使用。有时斥责（reproof）是以一种温和的幽默感来表达的，但更多时候是以严厉的面容和隐含的威胁来实施的。它是那种发音听起来就像其意思的词汇之一。" }
+                    ]
+                },
+                {
+                    root: "GRAV",
+                    rootMeaning: `GRAV comes from the Latin word for “heavy, weighty, serious.” Gravity, for example, is the weight of an object, or the serious nature of a situation.`,
+                    rootCn: "GRAV 来自拉丁语，意为“重的、有分量的、严肃的”。例如，Gravity 是指物体的重量，或局势的严重性。",
+                    words: [
+                        { word: "gravitas", pronunciation: "/ˈgra-və-ˌtäs/", definition: "Great or dignified seriousness.", cn: "庄重；严肃；厚重感", sentence: "The new president impressed the nation with his unexpected gravitas.", sentenceCn: "这位新总统以他出人意料的庄重感给全国留下了深刻印象。", explanation: "Gravitas is a Latin word, adopted directly into English. The Romans often used it to describe the dignity and seriousness of their leaders. A politician who shows great gravitas immediately establishes a sense of respect and trust among the voters.", explanationCn: "Gravitas 是一个拉丁词，直接被英语采用。罗马人经常用它来描述他们领导人的尊严和严肃性。一位表现出极大庄重感的政治家会立即在选民中建立起一种尊重和信任感。" },
+                        { word: "gravitate", pronunciation: "/ˈgra-və-ˌtāt/", definition: "To move toward or be attracted to something.", cn: "受吸引而趋向；被吸引到", sentence: "All the kids in the neighborhood gravitate to the new playground.", sentenceCn: "附近所有的孩子都被吸引到这个新的游乐场。", explanation: "People don't just gravitate to places; they gravitate to people, ideas, and ways of life. When you gravitate to a movie star, you feel drawn to that star, just as if he or she were a magnet. The -ate suffix makes the word a verb.", explanationCn: "人们不仅趋向于地方；他们也趋向于人、想法和生活方式。当你被一位电影明星吸引时（gravitate to），你感觉被这位明星吸引住了，就好像他或她是磁铁一样。The -ate suffix makes the word a verb。" },
+                        { word: "aggravate", pronunciation: "/ˈa-grə-ˌvāt/", definition: "To make something worse or more serious.", cn: "加重；恶化；使（病情、问题等）更严重", sentence: "His back pain was aggravated by the long drive.", sentenceCn: "长途驾驶加重了他的背痛。", explanation: "Aggravate comes from the Latin root ad-, 'to,' and gravare, 'to make heavy.' Although the meaning is not always a literal one, the sense of making something heavier or more serious is still there. Aggravate is usually used in connection with some kind of trouble.", explanationCn: "Aggravate 来自拉丁词根 ad-（“向”）和 gravare（“使沉重”）。尽管意思不总是字面上的，但使其更沉重或更严重的感觉仍然存在。Aggravate 通常与某种麻烦联系在一起。" },
+                        { word: "alleviate", pronunciation: "/ə-ˈlē-vē-ˌāt/", definition: "To lighten, lessen, or relieve.", cn: "减轻；缓和；缓解（痛苦、困难等）", sentence: "The medication should alleviate his symptoms.", sentenceCn: "这种药物应该能缓解他的症状。", explanation: "Alleviate is related to LEV, our next root, meaning 'light.' So to alleviate is to make something light. The word is generally used in connection with suffering of some kind. Alleviate is sometimes used humorously, as when someone says, 'A martini helps alleviate the sorrows of the day.'", explanationCn: "Alleviate 与我们的下一个词根 LEV 相关，意为“轻”。因此，alleviate 就是使某物变轻。这个词通常与某种痛苦联系在一起。Alleviate 有时被幽默地使用，例如当有人说“一杯马提尼有助于缓解一天的烦恼”时。" }
+                    ]
+                },
+                {
+                    root: "LEV",
+                    rootMeaning: `LEV comes from the Latin word for “light” (meaning “to lift”). When you levy a tax, you lift the money out of your neighbors’ pockets. And a lever helps lift a heavy object.`,
+                    rootCn: "LEV 来自拉丁语，意为“轻”（指“举起”）。当你征税（levy a tax）时，你就是把钱从邻居的口袋里举出来（lift out）。杠杆（lever）有助于举起重物。",
+                    words: [
+                        { word: "levity", pronunciation: "/ˈle-və-tē/", definition: "Lack of seriousness; a lighthearted or silly manner.", cn: "轻浮；不严肃；缺乏庄重", sentence: "The director tried to add a moment of levity by telling a joke.", sentenceCn: "导演试图通过讲一个笑话来增加一点轻松的时刻。", explanation: "Levity is often used to describe someone's behavior in a serious situation. In this case, the lightheartedness is inappropriate. Levity is generally used to describe a sudden lightening of mood, but it can also be used to describe someone whose whole manner is just too lighthearted for the good of his or her career.", explanationCn: "Levity 通常用来描述某人在严肃情况下的行为。在这种情况下，这种轻松是不恰当的。Levity 通常用来描述情绪的突然放松，但它也可以用来描述一个人的整个举止过于轻浮，不利于其职业发展。" },
+                        { word: "alleviate", pronunciation: "/ə-ˈlē-vē-ˌāt/", definition: "To lighten, lessen, or relieve.", cn: "减轻；缓和；缓解（痛苦、困难等）", sentence: "The medication should alleviate his symptoms.", sentenceCn: "这种药物应该能缓解他的症状。", explanation: "Alleviate, which we saw in the last section, is an example of LEV. The medication works by making the symptoms lighter, or less serious. The word can be used in connection with all kinds of human suffering and distress.", explanationCn: "我们在上一节中看到的 Alleviate 是 LEV 的一个例子。这种药物通过使症状更轻或不那么严重来发挥作用。这个词可以与各种人类痛苦和困境联系起来。" },
+                        { word: "elevate", pronunciation: "/ˈe-lə-ˌvāt/", definition: "To lift up or raise, or to improve the morale of.", cn: "举起；提升；提高（道德、精神等）", sentence: "The new opera elevated the city's artistic reputation.", sentenceCn: "这部新歌剧提升了这座城市的艺术声誉。", explanation: "Elevate is an extremely common word, from the Latin root meaning 'out of' or 'up' and LEV, 'light' or 'lift.' An elevator elevates a person from one floor to the next. You elevate your voice when you raise it. When you feel down, you look for something to elevate your spirits.", explanationCn: "Elevate 是一个非常常见的词，来自拉丁词根 e-（“出”或“上”）和 LEV（“轻”或“举起”）。电梯（elevator）将人从一层提升到下一层。你提高嗓门时就是 elevate 你的声音。当你情绪低落时，你会寻找一些东西来提升（elevate）你的精神。" },
+                        { word: "leavening", pronunciation: "/ˈle-və-ning/", definition: "Something that lightens and raises; something that modifies or eases.", cn: "发酵剂；使轻松活泼的因素；缓解剂", sentence: "The addition of a few jokes provided a welcome leavening to the otherwise serious lecture.", sentenceCn: "穿插一些笑话为原本严肃的讲座提供了一种令人愉快的轻松活泼的因素。", explanation: "Leaven comes from the Latin word for 'to lift.' When leaven is added to dough, it lifts it up as bubbles are created. The word has come to be used mostly in a figurative sense, meaning something that lightens a situation, as in the example above.", explanationCn: "Leaven 来自拉丁语中“举起”一词。当发酵剂（leaven）加入面团中时，它会随着气泡的产生而使面团膨胀（lift up）。这个词现在主要用于比喻意义，指能使情况变得轻松的事物，如上面的例子。" }
+                    ]
+                }
+            ]
+        },
+        2: {
+            title: "Merriam-Webster's Vocabulary Builder",
+            data: [
+                {
+                    root: "MANIA",
+                    rootMeaning: `MANIA comes from the Greek word for “madness.” In English, it usually refers to a mental illness or a craze.`,
+                    rootCn: "MANIA 来自希腊语，意为“疯狂”。在英语中，它通常指精神疾病或一种狂热。",
+                    words: [
+                        { word: "dipsomania", pronunciation: "/ˌdip-sə-ˈmā-nē-ə/", definition: "An abnormal craving for alcoholic drinks.", cn: "饮酒狂；酒精中毒", sentence: "The author's struggle with dipsomania was a recurring theme in his semi-autobiographical novels.", sentenceCn: "这位作家与饮酒狂的斗争是他半自传体小说中反复出现的主题。", explanation: "Dipsomania combines the Greek roots for 'thirst' and 'madness.' It describes an intense, often uncontrollable, craving for alcohol. While often used clinically, it can also be used figuratively to describe excessive alcohol consumption.", explanationCn: "Dipsomania 结合了希腊词根“口渴”和“疯狂”。它描述了一种强烈、往往无法控制地对酒精的渴望。虽然常用于临床，但它也可以比喻性地用来描述过度饮酒。" },
+                        { word: "kleptomania", pronunciation: "/ˌklep-tə-ˈmā-nē-ə/", definition: "A mental illness in which a person has a strong desire to steal things.", cn: "盗窃狂；偷窃癖", sentence: "She was diagnosed with kleptomania after repeatedly stealing items she didn't need and couldn't use.", sentenceCn: "她因反复偷窃她不需要也用不上的物品而被诊断患有盗窃狂。", explanation: "The root 'klepto' means 'to steal.' Kleptomania is an impulse control disorder; the items stolen are typically not for personal use or monetary gain, but rather the act of stealing itself provides the impulse gratification.", explanationCn: "词根 'klepto' 的意思是“偷窃”。盗窃狂是一种冲动控制障碍；被盗物品通常不是为了个人使用或金钱利益，而是偷窃行为本身提供了冲动满足。" },
+                        { word: "megalomania", pronunciation: "/ˌme-gə-lō-ˈmā-nē-ə/", definition: "A mental illness marked by delusions of greatness, wealth, or power.", cn: "夸大妄想症；权力狂", sentence: "His sudden rise to power was accompanied by increasing signs of megalomania, including demanding he be addressed as 'The Supreme Leader.'", sentenceCn: "他突然掌权，随之而来的是日益增长的夸大妄想症迹象，包括要求别人称他为“最高领袖”。", explanation: "Megalomania combines 'megalo' (great, large) and 'mania' (madness). It describes an obsession with grand, extravagant, and often impossible projects or ideas, and is sometimes used humorously to describe exaggerated self-esteem.", explanationCn: "Megalomania 结合了 'megalo'（大的、伟大的）和 'mania'（疯狂）。它描述了一种对宏大、奢华且往往不可能的项目或想法的痴迷，有时也被幽默地用来形容夸张的自负。" },
+                        { word: "pyromania", pronunciation: "/ˌpī-rō-ˈmā-nē-ə/", definition: "A mental illness that causes a person to have a strong desire to set fires.", cn: "纵火狂；放火癖", sentence: "Authorities suspected pyromania after a string of small, unnecessary fires broke out in the vacant buildings across town.", sentenceCn: "在一系列不必要的火灾在该镇的空置建筑中爆发后，当局怀疑是纵火狂所为。", explanation: "Pyromania uses the Greek root 'pyro' (fire) and 'mania' (madness). It refers to the irresistible impulse to start fires, not for profit, revenge, or political protest, but purely for the pleasure derived from setting and watching the fire.", explanationCn: "Pyromania 使用了希腊词根 'pyro'（火）和 'mania'（疯狂）。它指的是无法抗拒的纵火冲动，不是为了获利、报复或政治抗议，而纯粹是为了从点燃和观看火焰中获得的快感。" }
+                    ]
+                },
+                {
+                    root: "PSYCH",
+                    rootMeaning: `PSYCH comes from the Greek word psyche, meaning “breath, life, soul.” In English, it refers to the mind or the spirit.`,
+                    rootCn: "PSYCH 来自希腊语 psyche，意为“呼吸、生命、灵魂”。在英语中，它指代思想或精神。",
+                    words: [
+                        { word: "psychiatrist", pronunciation: "/sī-ˈkī-ə-trist/", definition: "A medical doctor specializing in the treatment of mental illness.", cn: "精神病学家；精神科医生", sentence: "The psychiatrist carefully reviewed the patient's medical history before prescribing any medication.", sentenceCn: "精神科医生在开任何药物之前，仔细审查了病人的病史。", explanation: "Psychiatrists are medical doctors who can prescribe medication, unlike psychologists. The '-iatrist' suffix means 'healer' or 'doctor.'", explanationCn: "精神病学家是能够开药的医生，这与心理学家不同。'-iatrist' 后缀意为“治疗师”或“医生”。" },
+                        { word: "psychology", pronunciation: "/sī-ˈkā-lō-jē/", definition: "The science or study of the mind and behavior.", cn: "心理学", sentence: "The university offers courses ranging from cognitive psychology to social psychology.", sentenceCn: "该大学提供从认知心理学到社会心理学等一系列课程。", explanation: "Psychology combines the roots 'psych' (mind/soul) and 'logy' (study of). It is the academic and applied discipline involving the scientific study of mental processes and behavior.", explanationCn: "Psychology 结合了词根 'psych'（思想/灵魂）和 'logy'（...学）。它是一门涉及心理过程和行为的科学研究的学术和应用学科。" },
+                        { word: "psychosis", pronunciation: "/sī-ˈkō-səs/", definition: "A severe mental disorder in which thought and emotion are so impaired that contact is lost with external reality.", cn: "精神病；精神错乱", sentence: "During a period of acute psychosis, the patient experienced vivid hallucinations and paranoia.", sentenceCn: "在急性精神病发作期间，病人经历了生动的幻觉和偏执。", explanation: "Psychosis is a major psychiatric disorder characterized by a loss of contact with reality. It is a serious condition that requires medical intervention. The plural is 'psychoses'.", explanationCn: "Psychosis 是一种以丧失与现实的接触为特征的重大精神疾病。这是一种需要医疗干预的严重情况。复数形式是 'psychoses'。" },
+                        { word: "psychosomatic", pronunciation: "/ˌsī-kō-sō-ˈma-tik/", definition: "Of or relating to symptoms caused by mental or emotional problems.", cn: "心身相关的；由心理因素引起的生理症状", sentence: "The doctor determined that the recurring stomach pains were psychosomatic, stemming from extreme workplace stress.", sentenceCn: "医生确定反复出现的胃痛是心身相关的，源于极端的工作压力。", explanation: "Psychosomatic combines 'psych' (mind) and 'soma' (body). It describes a physical disease or bodily ailment that is aggravated by a mental factor such as stress or anxiety.", explanationCn: "Psychosomatic 结合了 'psych'（思想）和 'soma'（身体）。它描述了一种因压力或焦虑等心理因素而加重的身体疾病或身体不适。" }
+                    ]
+                },
+                {
+                    root: "CEPT",
+                    rootMeaning: `CEPT comes from the Latin verb capere, “to take, seize.”`,
+                    rootCn: "CEPT 来自拉丁动词 capere，意为“拿、抓住”。",
+                    words: [
+                        { word: "inception", pronunciation: "/in-ˈsep-shən/", definition: "The beginning of something.", cn: "开端；起始；开始", sentence: "From its inception in 1968, the non-profit organization focused on providing clean water to rural communities.", sentenceCn: "自1968年成立以来，该非营利组织一直专注于为农村社区提供清洁用水。", explanation: "The root 'in-' means 'in' or 'into.' Inception refers to the starting point or foundation of an event or organization. It is often used in formal or literary contexts.", explanationCn: "词根 'in-' 的意思是“在内”或“进入”。Inception 指的是事件或组织的起点或基础。它常用于正式或文学语境中。" },
+                        { word: "perceptible", pronunciation: "/pər-ˈsep-tə-bəl/", definition: "Able to be noticed or felt.", cn: "可察觉的；可感知的", sentence: "There was a barely perceptible difference in temperature when the air conditioning was first switched on.", sentenceCn: "刚打开空调时，温度只有 barely perceptible 的微小差异。", explanation: "Perceptible combines 'per-' (through) and 'cept' (to take). Something perceptible can be taken in by the senses or the mind. The opposite is imperceptible.", explanationCn: "Perceptible 结合了 'per-'（通过）和 'cept'（拿）。可感知的事物可以被感官或思想所接受。反义词是 imperceptible。" },
+                        { word: "susceptible", pronunciation: "/sə-ˈsep-tə-bəl/", definition: "Open to some influence; easily affected or harmed by something.", cn: "易受影响的；易感染的；敏感的", sentence: "Older buildings are often more susceptible to damage from wind and rain than modern ones.", sentenceCn: "与现代建筑相比，老旧建筑通常更容易受到风雨的破坏。", explanation: "Susceptible comes from 'sub-' (under) and 'cept' (to take). It suggests being 'taken under' the influence or control of something. The word often describes vulnerability to disease, emotions, or persuasion.", explanationCn: "Susceptible 来自 'sub-'（在下）和 'cept'（拿）。它暗示着被某种影响或控制“接管”。该词常用于描述易受疾病、情绪或说服的影响。" },
+                        { word: "interception", pronunciation: "/ˌin-tər-ˈsep-shən/", definition: "The act of stopping, seizing, or catching something before it reaches its destination.", cn: "拦截；截获；阻止", sentence: "The government authorized the interception of all suspicious communications entering the country.", sentenceCn: "政府授权拦截所有进入该国的可疑通信。", explanation: "Interception combines 'inter-' (between) and 'cept' (to take). It literally means 'taking between,' usually preventing something from continuing its intended course. It is commonly used in sports and military contexts.", explanationCn: "Interception 结合了 'inter-'（之间）和 'cept'（拿）。它的字面意思是“在中间拿取”，通常指阻止某事物继续其预定进程。它常用于体育和军事语境。" }
+                    ]
+                },
+                {
+                    root: "FIN",
+                    rootMeaning: `FIN comes from the Latin word for “end” or “boundary.”`,
+                    rootCn: "FIN 来自拉丁语，意为“结束”或“边界”。",
+                    words: [
+                        { word: "confine", pronunciation: "/kən-ˈfīn/", definition: "To keep someone or something within limits; to restrict.", cn: "限制；禁闭；局限于", sentence: "The doctor recommended that the patient confine his activities to light walking until his knee healed.", sentenceCn: "医生建议病人在膝盖痊愈之前，将活动限制在轻微步行。", explanation: "Confine combines 'con-' (together) and 'fin' (end/boundary). It means to keep something within a boundary. The noun 'confines' refers to the limits or borders of an area.", explanationCn: "Confine 结合了 'con-'（一起）和 'fin'（结束/边界）。它的意思是将某物保持在边界内。名词 'confines' 指的是一个区域的限制或边界。" },
+                        { word: "definitive", pronunciation: "/di-ˈfi-nə-tiv/", definition: "Authoritative and final; complete and accurate.", cn: "决定性的；最终的；最权威的", sentence: "The biography of the former president is considered the definitive work on the subject.", sentenceCn: "这部关于前总统的传记被认为是该主题上最具权威性的作品。", explanation: "Definitive suggests setting a boundary ('fin') that cannot be crossed. A definitive answer is one that ends all discussion; a definitive version is the final, most complete version.", explanationCn: "Definitive 暗示设定一个不能逾越的边界（'fin'）。一个 definitive 的答案是结束所有讨论的答案；一个 definitive 的版本是最终的、最完整的版本。" },
+                        { word: "finite", pronunciation: "/ˈfī-ˌnīt/", definition: "Having bounds or limits; measurable.", cn: "有限的；有尽的；可测量的", sentence: "All natural resources, including water and oil, are finite and must be used responsibly.", sentenceCn: "所有自然资源，包括水和石油，都是有限的，必须负责任地使用。", explanation: "Finite simply means having an 'end' or a limit. The word is often used in contrast to 'infinite' or 'unlimited.' Mathematicians use it to describe sets that have a countable number of elements.", explanationCn: "Finite 仅指有“结束”或有界限。这个词常与 'infinite' 或 'unlimited' 形成对比。数学家用它来描述具有可数元素的集合。" },
+                        { word: "infinitesimal", pronunciation: "/ˌin-fi-nə-ˈtes-ə-məl/", definition: "Extremely small; immeasurably minute.", cn: "极小的；微不足道的", sentence: "Even an infinitesimal amount of poison can be detected with modern laboratory equipment.", sentenceCn: "即使是极小的毒物量，也能用现代实验室设备检测出来。", explanation: "Infinitesimal literally means 'not having a boundary or end' in terms of smallness. It is used to emphasize how incredibly small something is, often in scientific or mathematical contexts.", explanationCn: "Infinitesimal 在字面上意味着在微小程度上“没有边界或结束”。它被用来强调某物是多么微小，常用于科学或数学语境。" }
+                    ]
+                },
+                {
+                    root: "JECT",
+                    rootMeaning: `JECT comes from the Latin verb jacere, “to throw, hurl.”`,
+                    rootCn: "JECT 来自拉丁动词 jacere，意为“扔、投掷”。",
+                    words: [
+                        { word: "conjecture", pronunciation: "/kən-ˈjek-chər/", definition: "An opinion or conclusion formed on the basis of incomplete information; a guess.", cn: "推测；猜测；臆断", sentence: "The police refused to release details, leading reporters to fill their columns with wild conjecture about the crime.", sentenceCn: "警方拒绝透露细节，导致记者们用对犯罪的疯狂猜测来填补他们的专栏。", explanation: "Conjecture combines 'con-' (together) and 'ject' (to throw). It implies 'throwing together' ideas or guesses without solid proof. It is an informed guess, often used in scientific or investigative contexts.", explanationCn: "Conjecture 结合了 'con-'（一起）和 'ject'（扔）。它暗示着在没有确凿证据的情况下将想法或猜测“扔在一起”。它是一种有根据的猜测，常用于科学或调查语境。" },
+                        { word: "dejected", pronunciation: "/di-ˈjek-tid/", definition: "Downcast or sad; depressed.", cn: "沮丧的；垂头丧气的；情绪低落的", sentence: "The team was dejected after losing the championship game by a single point.", sentenceCn: "球队以一分之差输掉冠军赛后，队员们都非常沮丧。", explanation: "Dejected combines 'de-' (down) and 'ject' (to throw). It literally means 'thrown down' in spirits. It describes a feeling of low morale or disappointment.", explanationCn: "Dejected 结合了 'de-'（向下）和 'ject'（扔）。它的字面意思是精神上“被扔下来”。它描述了一种士气低落或失望的感觉。" },
+                        { word: "interject", pronunciation: "/ˌin-tər-ˈjekt/", definition: "To interrupt a conversation by saying something; to throw between.", cn: "插话；突然插入", sentence: "The moderator had to frequently interject to keep the political debate from devolving into shouting matches.", sentenceCn: "主持人不得不经常插话，以防止政治辩论演变成对骂。", explanation: "Interject combines 'inter-' (between) and 'ject' (to throw). It is the act of 'throwing' a comment or remark 'between' speakers. The noun is 'interjection'.", explanationCn: "Interject 结合了 'inter-'（之间）和 'ject'（扔）。它是将评论或言论“扔”在说话者“之间”的行为。名词是 'interjection'。" },
+                        { word: "projectile", pronunciation: "/prə-ˈjek-təl/", definition: "An object thrown into the air with great force.", cn: "投掷物；抛射物；射弹", sentence: "The cannon fired a massive projectile that traveled nearly three miles before landing in the field.", sentenceCn: "这门大炮发射了一个巨大的投掷物，在落地之前飞行了将近三英里。", explanation: "Projectile combines 'pro-' (forward) and 'ject' (to throw). It is an object that is 'thrown forward' by an external force. It is often used to describe weapons like bullets or missiles.", explanationCn: "Projectile 结合了 'pro-'（向前）和 'ject'（扔）。它是被外力“向前扔出”的物体。它常用于描述子弹或导弹等武器。" }
+                    ]
+                },
+                {
+                    root: "TRACT",
+                    rootMeaning: `TRACT comes from the Latin verb trahere, “to drag, pull.”`,
+                    rootCn: "TRACT 来自拉丁动词 trahere，意为“拖、拉”。",
+                    words: [
+                        { word: "attraction", pronunciation: "/ə-ˈtrak-shən/", definition: "The power to draw or appeal to; an appealing feature.", cn: "吸引力；引力；吸引人的事物", sentence: "The Grand Canyon remains the top tourist attraction in the American Southwest.", sentenceCn: "大峡谷仍然是美国西南部最主要的旅游景点。", explanation: "Attraction combines 'ad-' (to) and 'tract' (to pull). It means 'to pull towards' something. It can be physical (like magnetic attraction) or emotional/aesthetic.", explanationCn: "Attraction 结合了 'ad-'（向）和 'tract'（拉）。它的意思是“拉向”某物。它可以是物理上的（如磁力吸引），也可以是情感上/美学上的。" },
+                        { word: "detract", pronunciation: "/di-ˈtrakt/", definition: "To take away from; to diminish the worth or value of.", cn: "减损；贬低（价值、质量等）", sentence: "His sloppy attire detracted from the seriousness of his excellent presentation.", sentenceCn: "他邋遢的服装减损了他精彩演讲的严肃性。", explanation: "Detract combines 'de-' (away) and 'tract' (to pull). It means 'to pull away' from the value or significance of something. The noun is 'detraction'.", explanationCn: "Detract 结合了 'de-'（离开）和 'tract'（拉）。它的意思是“拉走”某事物的价值或意义。名词是 'detraction'。" },
+                        { word: "protract", pronunciation: "/prō-ˈtrakt/", definition: "To lengthen or prolong in time; to draw out.", cn: "拖延；延长（时间）；拉长", sentence: "The negotiations were protracted over several weeks, leading to frustration on both sides.", sentenceCn: "谈判被拖延了数周，导致双方都感到沮丧。", explanation: "Protracted combines 'pro-' (forward) and 'tract' (to pull/drag). It means 'to drag forward' in time. It almost always carries a negative connotation of needless delay.", explanationCn: "Protracted 结合了 'pro-'（向前）和 'tract'（拉/拖）。它的意思是时间上“向前拖”。它几乎总是带有不必要的延迟的负面含义。" },
+                        { word: "traction", pronunciation: "/ˈtrak-shən/", definition: "The friction that allows a moving thing to grip a surface; the ability to gain support or acceptance.", cn: "牵引力；附着力；（想法或项目）获得支持或进展", sentence: "The new marketing campaign failed to gain any traction with consumers.", sentenceCn: "新的营销活动未能获得消费者的任何支持或进展。", explanation: "Traction comes directly from 'tract' (to pull). In physics, it's the force that pulls a vehicle forward. Figuratively, it means the 'pull' or momentum an idea or project achieves.", explanationCn: "Traction 直接来自 'tract'（拉）。在物理学中，它是推动车辆前进的力。在比喻意义上，它指一个想法或项目所获得的“拉力”或势头。" }
+                    ]
+                },
+                {
+                    root: "DUC/DUCT",
+                    rootMeaning: `DUC and DUCT come from the Latin verb ducere, “to lead, guide, draw.”`,
+                    rootCn: "DUC 和 DUCT 来自拉丁动词 ducere，意为“领导、引导、绘制”。",
+                    words: [
+                        { word: "conducive", pronunciation: "/kən-ˈd(y)ü-siv/", definition: "Tending to promote or assist; making a certain situation or outcome likely.", cn: "有助于...的；有益于...的", sentence: "The quiet environment was conducive to focused studying and deep concentration.", sentenceCn: "安静的环境有助于集中学习和深度专注。", explanation: "Conducive combines 'con-' (together/with) and 'duc' (to lead). It suggests 'leading with' or providing a favorable condition. It is always followed by 'to'.", explanationCn: "Conducive 结合了 'con-'（一起/伴随）和 'duc'（领导）。它暗示着“一起引导”或提供有利条件。它后面总是接 'to'。" },
+                        { word: "deduce", pronunciation: "/di-ˈd(y)üs/", definition: "To reach a conclusion by reasoning; to infer from known facts.", cn: "推断；演绎；推理", sentence: "From the way the dogs behaved, Sherlock Holmes deduced that the visitor was familiar to them.", sentenceCn: "根据狗的行为方式，夏洛克·福尔摩斯推断出这位访客是它们熟悉的人。", explanation: "Deduce combines 'de-' (down/away) and 'duce' (to lead). It is the process of 'leading down' from general principles to a particular conclusion. The noun is 'deduction'.", explanationCn: "Deduce 结合了 'de-'（向下/离开）和 'duce'（领导）。它是从一般原则“引导向下”得出特定结论的过程。名词是 'deduction'。" },
+                        { word: "induct", pronunciation: "/in-ˈdəkt/", definition: "To formally place someone into an office or group; to admit as a member.", cn: "正式吸收（某人）加入；使就职", sentence: "The ceremony was held to formally induct the new members into the National Honor Society.", sentenceCn: "举行了仪式，正式吸收新成员加入全国荣誉学会。", explanation: "Induct combines 'in-' (into) and 'duct' (to lead). It means 'to lead into' a position or organization. The resulting noun is 'induction,' often used for military enrollment.", explanationCn: "Induct 结合了 'in-'（进入）和 'duct'（领导）。它的意思是“领导进入”一个职位或组织。由此产生的名词是 'induction'，常用于军事征召。" },
+                        { word: "viaduct", pronunciation: "/ˈvī-ə-ˌdəkt/", definition: "A long bridge-like structure, typically a series of arches, carrying a road or railway across a valley or ravine.", cn: "高架桥；旱桥", sentence: "The construction of the immense viaduct significantly cut down the travel time between the two mountain towns.", sentenceCn: "这座巨大的高架桥的建造显著缩短了两个山城之间的旅行时间。", explanation: "Viaduct combines 'via' (way/road) and 'duct' (to lead). It is a structure 'leading a way' over a difficult landscape. It is functionally similar to an aqueduct (water-leading).", explanationCn: "Viaduct 结合了 'via'（道路）和 'duct'（领导）。它是“引导一条路”穿过困难地形的结构。它在功能上类似于渡槽（aqueduct，引水）。" }
+                    ]
+                },
+                {
+                    root: "SEQU",
+                    rootMeaning: `SEQU comes from the Latin verb sequi, “to follow.”`,
+                    rootCn: "SEQU 来自拉丁动词 sequi，意为“跟随”。",
+                    words: [
+                        { word: "consequence", pronunciation: "/ˈkän-sə-ˌkwen(t)s/", definition: "A result or outcome of an action; importance.", cn: "后果；结果；重要性", sentence: "Failing to wear a helmet while cycling can have severe consequences.", sentenceCn: "骑自行车不戴头盔可能会带来严重的后果。", explanation: "Consequence combines 'con-' (with) and 'sequ' (to follow). It refers to what 'follows with' an action. It can mean a result (good or bad) or the importance of that result.", explanationCn: "Consequence 结合了 'con-'（伴随）和 'sequ'（跟随）。它指的是伴随某一行为而来的事物。它可以指结果（好的或坏的）或该结果的重要性。" },
+                        { word: "inconsequential", pronunciation: "/ˌin-ˌkän-sə-ˈkwen(t)-shəl/", definition: "Of little or no importance; trifling.", cn: "不重要的；微不足道的", sentence: "The small delay caused by the traffic jam was ultimately inconsequential to their arrival time.", sentenceCn: "交通堵塞造成的微小延误，最终对他们的到达时间来说是微不足道的。", explanation: "Inconsequential adds the 'in-' (not) prefix to 'consequence.' It means not having importance or not being a significant result. It emphasizes triviality.", explanationCn: "Inconsequential 在 'consequence' 上添加了 'in-'（不）的前缀。它的意思是没有重要性或不是一个显著的结果。它强调琐碎性。" },
+                        { word: "non sequitur", pronunciation: "/ˌnän-ˈse-kwə-tər/", definition: "A statement that does not logically follow from the previous statement.", cn: "不合逻辑的推论；不连贯的说法", sentence: "When asked about her favorite hobby, her answer about her cat was a complete non sequitur.", sentenceCn: "当被问及她最喜欢的爱好时，她对猫的回答完全是一个不合逻辑的推论。", explanation: "Non sequitur is Latin for 'it does not follow.' It is a conclusion or remark that does not flow logically from the preceding conversation or premise. It's often used to describe absurd or disconnected comments.", explanationCn: "Non sequitur 是拉丁语，意为“它不跟随”。它指的是一个不符合前面谈话或前提的结论或评论。它常用于描述荒谬或不连贯的言论。" },
+                        { word: "prosecute", pronunciation: "/ˈpräs-ə-ˌkyüt/", definition: "To initiate legal proceedings against someone; to follow through on a task.", cn: "起诉；检举；（彻底）执行，继续进行", sentence: "The district attorney decided not to prosecute the case due to lack of evidence.", sentenceCn: "由于缺乏证据，地方检察官决定不起诉此案。", explanation: "Prosecute combines 'pro-' (forward) and 'sequ' (to follow). It means 'to follow forward' with legal action. It can also mean to pursue or carry out a plan or task diligently.", explanationCn: "Prosecute 结合了 'pro-'（向前）和 'sequ'（跟随）。它的意思是“向前跟随”法律行动。它也可以指勤奋地追求或执行一项计划或任务。" }
+                    ]
+                }
+            ]
+        },
+        3: {
+            title: "Merriam-Webster's Vocabulary Builder",
+            data: [
+                {
+                    root: "AMBI",
+                    rootMeaning: `AMBI means “on both sides” or “around”; ambi- comes from Latin. Most of us are either right-handed or left-handed, but ambidextrous people can use their right and left hand equally well.`,
+                    rootCn: "AMBI 意为“在两侧”或“周围”；ambi- 来自拉丁语。我们大多数人要么是右撇子，要么是左撇子，但双手通用（ambidextrous）的人可以同样熟练地使用右手和左手。",
+                    words: [
+                        { word: "ambiguous", pronunciation: "/am-ˈbig-yə-wəs/", definition: "(1) Doubtful or uncertain especially from being obscure or indistinct. (2) Unclear in meaning because of being understandable in more than one way.", cn: "模棱两可的；含糊不清的；有歧义的", sentence: "Successful politicians are good at giving ambiguous answers to questions on difficult issues.", sentenceCn: "成功的政治家擅长对棘手问题给出模棱两可的回答。", explanation: "Ambiguous comes from the Latin verb ambigere, 'to be undecided.' When we say someone's eyes are an ambiguous color, we mean we cannot decide which color they are—blue or green? The ambiguity of the Mona Lisa's smile makes us wonder what she's thinking about.", explanationCn: "Ambiguous 来自拉丁动词 ambigere，意为“未决定”。当我们说某人的眼睛颜色是 ambiguous 时，我们的意思是无法确定它们是什么颜色——蓝色还是绿色？蒙娜丽莎微笑的模糊性（ambiguity）让我们想知道她在想什么。" },
+                        { word: "ambient", pronunciation: "/ˈam-bē-ənt/", definition: "Existing or present on all sides.", cn: "周围的；包围着的；环境的", sentence: "The ambient lighting in the restaurant was low, and there was a bright candle at each table.", sentenceCn: "餐厅的环境照明很暗，每张桌子上都有一根明亮的蜡烛。", explanation: "Ambient light is the light that fills an area or surrounds something that's being viewed, like a television screen or a painting. Scientists sometimes refer to the ambient temperature, the temperature of the surrounding air. 'Ambient music' is the term used today for 'atmospheric' background music usually intended for relaxation or meditation.", explanationCn: "环境光（Ambient light）是填充一个区域或围绕被观看物体（如电视屏幕或绘画）的光线。科学家有时提到的环境温度（ambient temperature）是指周围空气的温度。“环境音乐”（Ambient music）是今天用来指代通常用于放松或冥想的“氛围”背景音乐的术语。" },
+                        { word: "ambivalent", pronunciation: "/am-ˈbi-və-lənt/", definition: "(1) Holding opposite feelings and attitudes at the same time toward someone or something. (2) Continually wavering between opposites or alternative courses of action.", cn: "矛盾的；好恶相克的；犹豫不决的", sentence: "He was ambivalent about the trip: he badly wanted to travel but hated to miss the summer activities at home.", sentenceCn: "他对这次旅行心情矛盾：他非常想去旅行，但又不想错过家里的夏季活动。", explanation: "Ambivalent is a fairly new word, less than a hundred years old, and, not surprisingly, it was first used by psychologists. Since being ambivalent means simply having mixed feelings about some question or issue, some of us spend most of our lives in a state of ambivalence.", explanationCn: "Ambivalent 是一个相当新的词，不到一百年的历史，毫不奇怪，它最早由心理学家使用。由于 ambivalent 仅仅意味着对某个问题或议题有复杂的混合情感，我们中的一些人一生大部分时间都处于这种矛盾状态（ambivalence）中。" },
+                        { word: "ambit", pronunciation: "/ˈam-bət/", definition: "The range or limit covered by something (such as a law).", cn: "范围；界限；领域", sentence: "The treatment of farm animals generally falls outside the ambit of animal-cruelty laws in the U.S.", sentenceCn: "在美国，农场动物的待遇通常不在虐待动物法律的管辖范围内。", explanation: "Ambit is a rather formal term, often used by lawyers. It almost always refers to something abstract rather than an actual physical range. So, for example, an immigrant might live completely within the ambit of her immigrant community until she started college.", explanationCn: "Ambit 是一个相当正式的术语，常被律师使用。它几乎总是指某种抽象的事物，而不是实际的物理范围。因此，例如，一位移民在开始上大学之前，可能完全生活在她移民社区的圈子（ambit）内。" }
+                    ]
+                },
+                {
+                    root: "EPI",
+                    rootMeaning: `EPI is a Greek prefix that may mean various things, but usually “on, over” or “attached to.” So an earthquake's epicenter is the ground right over the center of the quake.`,
+                    rootCn: "EPI 是一个希腊前缀，可能有多种含义，但通常意味着“在...之上”、“在...上方”或“附着于”。因此，地震的震中（epicenter）是地震中心正上方的地面。",
+                    words: [
+                        { word: "epilogue", pronunciation: "/ˈe-pə-ˌlȯg/", definition: "The final section after the main part of a book or play.", cn: "后记；尾声；收场白", sentence: "Her editor told her the book really needed an epilogue, to tell where each member of the family is today.", sentenceCn: "她的编辑告诉她，这本书真的需要一篇后记，来交代家庭成员如今的去向。", explanation: "From its Greek roots, epilogue means basically 'words attached (at the end).' An epilogue often somehow wraps up a story's action. In nonfiction books, we now often use the term afterword instead of epilogue.", explanationCn: "从希腊词根来看，epilogue 基本上意味着“附在（末尾）的话”。后记通常以某种方式总结故事的情节。在非虚构类书籍中，我们现在经常使用“后记”（afterword）一词来代替 epilogue。" },
+                        { word: "epiphyte", pronunciation: "/ˈe-pə-ˌfīt/", definition: "A plant that obtains its nutrients from the air and the rain and usually grows on another plant for support.", cn: "附生植物", sentence: "The strangler fig begins life as an epiphyte on a tree branch, drops its tendrils to take root in the ground around the trunk, and slowly covers and strangles the tree to death.", sentenceCn: "绞杀榕最初是树枝上的一种附生植物，垂下卷须在树干周围的地面生根，并慢慢覆盖并绞死这棵树。", explanation: "Epiphytic plants are sometimes known as 'air plants' because they seemingly survive on thin air. They rely on their host plants merely for physical support, not nourishment. Tropical epiphytes include orchids, ferns, and members of the pineapple family.", explanationCn: "附生植物有时被称为“空气植物”，因为它们似乎靠稀薄的空气生存。它们仅依靠宿主植物进行物理支撑，而不是获取营养。热带附生植物包括兰花、蕨类植物和菠萝科植物。" },
+                        { word: "epitaph", pronunciation: "/ˈe-pə-ˌtaf/", definition: "An inscription on a grave or tomb in memory of the one buried there.", cn: "墓志铭；碑文", sentence: "The great architect Christopher Wren designed London's majestic St. Paul's Cathedral, the site of his tomb and epitaph: 'If you seek my monument, look around you.'", sentenceCn: "伟大的建筑师克里斯托弗·雷恩设计了伦敦宏伟的圣保罗大教堂，那里也是他的墓地和墓志铭所在地：“如果你在寻找我的纪念碑，请环顾四周。”", explanation: "Epitaph includes the root from the Greek word taphos, 'tomb' or 'funeral.' Traditionally, epitaph refers to a tombstone inscription, but it can also refer to brief memorial statements that resemble such inscriptions.", explanationCn: "Epitaph 包含来自希腊词 taphos（“坟墓”或“葬礼”）的词根。传统上，epitaph 指的是墓碑铭文，但它也可以指类似于此类铭文的简短纪念声明。" },
+                        { word: "epithet", pronunciation: "/ˈe-pə-ˌthet/", definition: "(1) A descriptive word or phrase occurring with or in place of the name of a person or thing. (2) An insulting or demeaning word or phrase.", cn: "（描述性的）称号，绰号；（侮辱性的）修饰语", sentence: "King Richard I of England earned the epithet 'Lionhearted,' while his brother, King John, was given the epithet 'Lackland.'", sentenceCn: "英格兰国王理查一世赢得了“狮心王”的称号，而他的兄弟约翰王则被赋予了“失地王”的绰号。", explanation: "From its Greek roots, epithet would mean something 'put on,' or added. Sometimes the added name follows a given name, as in Erik the Red. In its other common meaning, an epithet is a mocking or insulting name.", explanationCn: "从希腊词根来看，epithet 意味着“加上”或添加的东西。有时添加的名字跟在名字后面，如“红发埃里克”。在其另一个常见含义中，epithet 是一个嘲弄或侮辱性的名称。" }
+                    ]
+                },
+                {
+                    root: "HYP/HYPO",
+                    rootMeaning: `HYP/HYPO is a Greek prefix meaning “below, under.” Many hypo- words are medical.`,
+                    rootCn: "HYP/HYPO 是希腊前缀，意为“在下面，低于”。许多 hypo- 开头的词都是医学术语。",
+                    words: [
+                        { word: "hypochondriac", pronunciation: "/ˌhī-pə-ˈkän-drē-ˌak/", definition: "A person overly concerned with his or her own health who often suffers from delusions of physical disease.", cn: "疑病症患者；过分担心健康的人", sentence: "Hercule Poirot, the detective hero of the Agatha Christie mysteries, is a notorious hypochondriac, always trying to protect himself from drafts.", sentenceCn: "阿加莎·克里斯蒂推理小说中的侦探英雄赫尔克里·波洛是一个臭名昭著的疑病症患者，总是试图保护自己免受穿堂风的侵袭。", explanation: "The area under the breastbone was thought to be the source of hypochondria. Even though it's easy to joke about hypochondria, the anxiety and depression that come from worrying too much about one's own health is no joking matter for the sufferer.", explanationCn: "胸骨下方的区域曾被认为是疑病症（hypochondria）的源头。尽管拿疑病症开玩笑很容易，但对于患者来说，过度担心自己健康所带来的焦虑和抑郁绝非玩笑。" },
+                        { word: "hypoglycemia", pronunciation: "/ˌhī-pō-glī-ˈsē-mē-ə/", definition: "Abnormal decrease of sugar in the blood.", cn: "低血糖", sentence: "She had been controlling her hypoglycemia through diet and vitamins, but she now realized she needed to add daily exercise as well.", sentenceCn: "她一直通过饮食和维生素控制低血糖，但她现在意识到还需要增加日常锻炼。", explanation: "The root glyk- means 'sweet' in Greek. People with diabetes have difficulty controlling the sugar in their blood. Too little can be dangerous. Luckily, it can be taken care of easily by eating or drinking something high in carbohydrates.", explanationCn: "词根 glyk- 在希腊语中意为“甜”。糖尿病患者难以控制血糖。血糖过低可能很危险。幸运的是，通过吃或喝碳水化合物含量高的东西很容易解决这个问题。" },
+                        { word: "hypothermia", pronunciation: "/ˌhī-pə-ˈthər-mē-ə/", definition: "Subnormal temperature of the body.", cn: "体温过低；低体温症", sentence: "By the time rescuers were able to pull the boy from the pond's icy waters, hypothermia had reached a life-threatening stage.", sentenceCn: "当救援人员将男孩从池塘冰冷的水中拉出来时，他的体温过低已经到了危及生命的阶段。", explanation: "Hypothermia usually results from submersion in icy water or prolonged exposure to cold. It begins to be a concern when body temperature dips below 95°F and the pulse, breathing, and blood pressure start to decline.", explanationCn: "体温过低通常是由于浸泡在冰水中或长时间暴露在寒冷中引起的。当体温降至95华氏度（约35摄氏度）以下，脉搏、呼吸和血压开始下降时，这就开始成为一个问题。" },
+                        { word: "hypothetical", pronunciation: "/ˌhī-pə-ˈthe-ti-kəl/", definition: "(1) Involving an assumption made for the sake of argument or for further study or investigation. (2) Imagined for purposes of example.", cn: "假设的；假定的；爱猜想的", sentence: "The candidate refused to say what she would do if faced with a hypothetical military crisis.", sentenceCn: "这位候选人拒绝透露如果面临假设的军事危机她会怎么做。", explanation: "The noun hypothesis comes straight from the Greek word meaning 'foundation' or 'base'—that is something 'put under' something else. So a hypothesis is something you assume to be true in order that you can use it as the base for a line of reasoning.", explanationCn: "名词 hypothesis（假设）直接来自希腊语，意为“基础”或“基底”——即“放在下面”的东西。因此，假设是你假定为真的东西，以便将其作为推理路线的基础。" }
+                    ]
+                },
+                {
+                    root: "THERM/THERMO",
+                    rootMeaning: `THERM/THERMO comes from the Greek word meaning “warm.” A thermometer measures the amount of warmth in a body, the air, or an oven.`,
+                    rootCn: "THERM/THERMO 来自希腊语，意为“温暖”。温度计（thermometer）测量身体、空气或烤箱的热度。",
+                    words: [
+                        { word: "thermal", pronunciation: "/ˈthər-məl/", definition: "(1) Of, relating to, or caused by heat. (2) Designed to insulate in order to retain body heat.", cn: "热的；热量的；保暖的", sentence: "A special weave called thermal weave traps insulating air in little pockets to increase the warmth of long underwear and blankets.", sentenceCn: "一种称为保暖编织的特殊织法将绝缘空气截留在小口袋中，以增加长内衣和毯子的保暖性。", explanation: "Thermal imaging is photography that captures 'heat pictures' rather than ordinary light pictures. Small-plane pilots use thermal as a noun for a warm updraft, often over a plowed field or desert, that lifts their wings.", explanationCn: "热成像（Thermal imaging）是捕捉“热图像”而不是普通光图像的摄影技术。小型飞机飞行员将 thermal 用作名词，指暖气流，通常在耕地或沙漠上空，这种气流能托起他们的机翼。" },
+                        { word: "thermodynamics", pronunciation: "/ˌthər-mō-dī-ˈna-miks/", definition: "Physics that deals with the mechanical actions or relations of heat.", cn: "热力学", sentence: "With his college major in electrical engineering, he assumed it would be an easy step to a graduate-school concentration in thermodynamics.", sentenceCn: "由于大学主修电气工程，他认为在研究生阶段专攻热力学将是轻而易举的事。", explanation: "Thermodynamics is based on the fact that all forms of energy, including heat and mechanical energy, are basically the same. It deals with the ways in which one form of energy is converted into another, when one of the forms is heat.", explanationCn: "热力学基于这样一个事实：所有形式的能量，包括热能和机械能，基本上都是一样的。它研究的是能量形式之间的转换方式，其中一种形式是热。" },
+                        { word: "thermonuclear", pronunciation: "/ˌthər-mō-ˈnü-klē-ər/", definition: "Of or relating to the changes in the nucleus of atoms with low atomic weight, such as hydrogen, that require a very high temperature to begin.", cn: "热核的；热核反应的", sentence: "In the 1950s and '60s, anxious American families built thousands of underground 'fallout shelters' to protect themselves from the radiation of a thermonuclear blast.", sentenceCn: "在20世纪50年代和60年代，焦虑的美国家庭建造了数千个地下“防辐射避难所”，以保护自己免受热核爆炸辐射的伤害。", explanation: "Why the thermo- in thermonuclear? Because great heat is required to trigger the fusion process, and the trigger used is actually a fission bomb. The thermonuclear era produced bombs hundreds of times more powerful than those exploded at the end of World War II.", explanationCn: "为什么 thermonuclear 中有 thermo-（热）？因为触发聚变过程需要巨大的热量，而使用的触发器实际上是一枚裂变炸弹。热核时代产生的炸弹威力比二战结束时爆炸的炸弹大数百倍。" },
+                        { word: "British thermal unit", pronunciation: "/ˌbri-tish-ˈthər-məl-ˌyü-nət/", definition: "The quantity of heat required to raise the temperature of one pound of water one degree Fahrenheit at a specified temperature.", cn: "英国热量单位 (BTU)", sentence: "Wood-stove manufacturers compete with each other in their claims of how many British thermal units of heat output their stoves can produce.", sentenceCn: "柴炉制造商相互竞争，宣称他们的炉子能产生多少英国热量单位（BTU）的热量输出。", explanation: "Despite its name, the British thermal unit, or BTU, may be more widely used in North America than in Britain. Air conditioners, furnaces, and stoves are generally rated by BTUs.", explanationCn: "尽管名字叫英国热量单位（British thermal unit），或 BTU，但它在北美的应用可能比在英国更广泛。空调、熔炉和炉灶通常按 BTU 分级。" }
+                    ]
+                },
+                {
+                    root: "POLY",
+                    rootMeaning: `POLY comes from polys, the Greek word for “many.” A polytechnic institute offers instruction in many technical fields.`,
+                    rootCn: "POLY 来自 polys，希腊语意为“许多”。理工学院（polytechnic institute）提供许多技术领域的教学。",
+                    words: [
+                        { word: "polyp", pronunciation: "/ˈpä-ləp/", definition: "(1) A sea invertebrate that has a mouth opening at one end surrounded by stinging tentacles. (2) A growth projecting from a mucous membrane, as on the colon or vocal cords.", cn: "【动】水螅；【医】息肉", sentence: "She had had a polyp removed from her throat, and for two weeks afterward she could only whisper.", sentenceCn: "她切除了喉咙里的一个息肉，此后两周她只能耳语。", explanation: "This term comes from polypous, a Greek word for 'octopus,' which meant literally 'many-footed.' The types of tumor known as polyps got their name because some seem to be attached to the surface by branching 'foot'-like roots.", explanationCn: "这个词来自 polypous，希腊语意为“章鱼”，字面意思是“多足的”。被称为息肉（polyps）的肿瘤之所以得名，是因为有些肿瘤似乎通过分叉的“脚”状根附着在表面上。" },
+                        { word: "polyglot", pronunciation: "/ˈpä-lē-ˌglät/", definition: "(1) One who can speak or write several languages. (2) Having or using several languages.", cn: "通晓多种语言的人；使用多种语言的", sentence: "As trade between countries increases, there is more need for polyglots who can act as negotiators.", sentenceCn: "随着国家间贸易的增加，越来越需要通晓多种语言的人来担任谈判代表。", explanation: "Polyglot contains the root glot, meaning 'language.' Thus, we could say that an international airport is bound to be polyglot, with people from all over the world speaking their native languages.", explanationCn: "Polyglot 包含词根 glot，意为“语言”。因此，我们可以说国际机场注定是多语言的（polyglot），有来自世界各地的人说着他们的母语。" },
+                        { word: "polymer", pronunciation: "/ˈpä-lə-mər/", definition: "A chemical compound formed by a reaction in which two or more molecules combine to form larger molecules with repeating structural units.", cn: "聚合物；多聚物", sentence: "Nylon, a polymer commercially introduced in 1938, can be spun and woven into fabrics or cast as tough, elastic blocks.", sentenceCn: "尼龙是1938年商业化推出的一种聚合物，可以纺织成织物，也可以铸造成坚韧、有弹性的块状物。", explanation: "Synthetic polymers only came into being around 1870 with Celluloid. The polymeric compounds now include polypropylene, polyurethane, polyvinyl chloride (PVC), and polyester.", explanationCn: "合成聚合物直到1870年左右随着赛璐珞（Celluloid）的出现才诞生。现在的聚合物化合物包括聚丙烯、聚氨酯、聚氯乙烯（PVC）和聚酯。" },
+                        { word: "polygraph", pronunciation: "/ˈpä-lē-ˌgraf/", definition: "An instrument for recording changes in several bodily functions (such as blood pressure and rate of breathing) at the same time; lie detector.", cn: "多路记录仪；测谎仪", sentence: "My brother-in-law is completely law-abiding, but he's such a nervous type that he's failed two polygraph tests at job interviews.", sentenceCn: "我的姐夫完全守法，但他属于那种紧张型的人，在求职面试中两次未通过测谎测试。", explanation: "With its graph- root, polygraph indicates that it writes out several different results. The functions most commonly measured are blood pressure, breathing rate, pulse, and perspiration, all of which tend to increase when you lie.", explanationCn: "Polygraph 带有 graph- 词根，表明它写出几个不同的结果。最常测量的功能是血压、呼吸频率、脉搏和出汗，当你撒谎时，所有这些指标往往会增加。" }
+                    ]
+                },
+                {
+                    root: "PRIM",
+                    rootMeaning: `PRIM comes from primus, the Latin word for “first.” Something primary is first in time, rank, or importance.`,
+                    rootCn: "PRIM 来自 primus，拉丁语意为“第一”。Primary（主要的）是指在时间、等级或重要性上排在第一位。",
+                    words: [
+                        { word: "primal", pronunciation: "/ˈprī-məl/", definition: "Basic or primitive.", cn: "原始的；最初的；根本的", sentence: "There was always a primal pleasure in listening to the rain beat on the roof at night and dropping off to sleep in front of the fire.", sentenceCn: "晚上听着雨点敲打屋顶，在炉火前入睡，总是有一种原始的快乐。", explanation: "Primal generally describes something powerful and almost instinctual. So when we speak of the primal innocence of youth or the primal intensity of someone's devotion, we're suggesting that the emotions or conditions being described are basic to our animal nature.", explanationCn: "Primal 通常描述某种强大且近乎本能的东西。因此，当我们谈到青春的原始纯真或某人奉献的原始强度时，我们是在暗示所描述的情感或条件是我们动物本性中最基本的。" },
+                        { word: "primer", pronunciation: "/ˈpri-mər/", definition: "(1) A small book for teaching children to read. (2) A small introductory book on a subject.", cn: "启蒙读本；识字课本；入门书", sentence: "She announced that she'd be passing out a primer on mutual funds at the end of the talk.", sentenceCn: "她宣布将在谈话结束时分发一本关于共同基金的入门书。", explanation: "Primers were once a standard part of every child's education. Notice how primer is pronounced; don't mix it up with the kind of paint that's pronounced with a long i sound (/ˈprī-mər/).", explanationCn: "识字课本（Primers）曾经是每个孩子教育的标准组成部分。请注意 primer 的发音（短元音 i）；不要把它与底漆（paint primer）混淆，后者的 i 发长音。" },
+                        { word: "primate", pronunciation: "/ˈprī-ˌmāt/", definition: "Any member of the group of animals that includes human beings, apes, and monkeys.", cn: "灵长类动物", sentence: "Dr. Leakey sent three young women to work with individual primates: Jane Goodall with the chimpanzees, Dian Fossey with the gorillas, and Birute Galdakis with the orangutans.", sentenceCn: "利基博士派了三位年轻女性去研究特定的灵长类动物：珍·古道尔研究黑猩猩，戴安·弗西研究大猩猩，碧露蒂·高尔迪卡斯研究红毛猩猩。", explanation: "It was the great biologist Carolus Linnaeus who gave the primates their name, to indicate that animals of this order were the most advanced or 'first' of all. Linnaeus listed human beings with the apes a hundred years before Charles Darwin.", explanationCn: "是伟大的生物学家卡罗勒斯·林奈给灵长类动物命名的，以表明这一目的动物是最先进的或“第一”的。林奈在查尔斯·达尔文之前一百年就将人类与猿类列在一起。" },
+                        { word: "primordial", pronunciation: "/prī-ˈmȯr-dē-əl/", definition: "(1) First created or developed. (2) Existing in or from the very beginning.", cn: "原生的；初生的；自原始时代存在的", sentence: "Many astronomers think the universe is continuing to evolve from a primordial cloud of gas.", sentenceCn: "许多天文学家认为宇宙正在从一团原始气体云中继续演化。", explanation: "Primordial can be traced back to the Latin word primordium, or 'origin.' The substance out of which the earth was formed and from which all life evolved is commonly called 'the primordial ooze' or 'the primordial soup'.", explanationCn: "Primordial 可以追溯到拉丁词 primordium，即“起源”。构成地球并演化出所有生命的物质通常被称为“原始软泥”（primordial ooze）或“原始汤”（primordial soup）。" }
+                    ]
+                },
+                {
+                    root: "HOM/HOMO",
+                    rootMeaning: `HOM/HOMO comes from homos, the Greek word for “same,” which in English words may also mean “similar.”`,
+                    rootCn: "HOM/HOMO 来自 homos，希腊语意为“相同”，在英语单词中也可能意味着“相似”。",
+                    words: [
+                        { word: "homonym", pronunciation: "/ˈhä-mə-ˌnim/", definition: "One of two or more words pronounced and/or spelled alike but different in meaning.", cn: "同音异义词；同形异义词", sentence: "The pool of 'a pool of water' and the pool of 'a game of pool' are homonyms.", sentenceCn: "“一潭水”的 pool 和“台球游戏”的 pool 是同形异义词。", explanation: "Homonym can be troublesome because it may refer to three distinct classes of words: words with identical pronunciations but different spellings (to/too/two); words with identical pronunciations and spellings (quail/quail); and words spelled alike but different in pronunciation (bow/bow).", explanationCn: "Homonym 可能很麻烦，因为它可能指三类不同的单词：发音相同但拼写不同的单词（to/too/two）；发音和拼写都相同的单词（quail/quail）；以及拼写相同但发音不同的单词（bow/bow）。" },
+                        { word: "homogeneous", pronunciation: "/ˌhō-mə-ˈjē-nē-əs/", definition: "(1) Of the same or a similar kind. (2) Of uniform structure or composition throughout.", cn: "同种的；同质的；由相同事物组成的", sentence: "Though she was raised in a small town, she found the city more interesting because its population was less homogeneous.", sentenceCn: "虽然她在小镇长大，但她发现城市更有趣，因为其人口构成不那么单一。", explanation: "A neighborhood might be called homogeneous if all the people in it are similar, having pretty much the same background, education, and outlook. Note that many people spell this word homogenous, and pronounce it that way too.", explanationCn: "如果一个社区里的所有人都很相似，有着几乎相同的背景、教育和观念，那么这个社区就可以被称为同质的（homogeneous）。请注意，许多人将这个词拼写为 homogenous，发音也是如此。" },
+                        { word: "homologous", pronunciation: "/hō-ˈmä-lə-gəs/", definition: "Developing from the same or a similar part of a remote ancestor.", cn: "【生】同源的；相应的", sentence: "Arms and wings are homologous structures that reveal the ancient relationship between birds and four-legged animals.", sentenceCn: "手臂和翅膀是同源结构，揭示了鸟类和四足动物之间古老的亲缘关系。", explanation: "Although the two digits are used in much the same way, the panda's thumb is not homologous to the human thumb. The tiny stirrup and anvil bones of our inner ear, however, do seem to be homologous with the bones that allow a garter snake to swallow a frog whole.", explanationCn: "虽然这两个指头的使用方式大致相同，但熊猫的拇指与人类的拇指并非同源。然而，我们内耳中微小的镫骨和砧骨，似乎确实与允许束带蛇吞下整只青蛙的骨头是同源的。" },
+                        { word: "homogenize", pronunciation: "/hə-ˈmä-jə-ˌnīz/", definition: "(1) To treat (milk) so that the fat is mixed throughout instead of floating on top. (2) To change (something) so that its parts are the same or similar.", cn: "（使）均匀；使均质", sentence: "By now the suburb had gotten so homogenized that he couldn't tell the families on his street apart.", sentenceCn: "到现在，郊区已经变得如此同质化，以至于他无法区分街上的家庭。", explanation: "Homogenized milk has been around so long that many Americans have never seen milk with the cream on top. People who use the word often dislike the idea that everything is becoming the same, whether it's radio shows or schools.", explanationCn: "均质牛奶（Homogenized milk）已经存在了很长时间，以至于许多美国人从未见过上面漂浮着奶油的牛奶。使用这个词的人通常不喜欢一切都变得相同这种观念，无论是广播节目还是学校。" }
+                    ]
+                },
+                {
+                    root: "DIS",
+                    rootMeaning: `DIS comes from Latin, where it means “apart.” In English, its meanings have increased to include “opposite” or “not”, “deprive of”, or “exclude or expel from”.`,
+                    rootCn: "DIS 来自拉丁语，意为“分开”。在英语中，它的含义已扩展到包括“相反”或“不”、“剥夺”或“排除/驱逐”。",
+                    words: [
+                        { word: "dissuade", pronunciation: "/di-ˈswād/", definition: "To convince (someone) not to do something.", cn: "劝阻；劝止", sentence: "The thought of the danger he might be facing on the journey makes her uneasy, and she's trying to dissuade him from going.", sentenceCn: "一想到他在旅途中可能面临的危险，她就感到不安，并试图劝阻他不要去。", explanation: "Dissuade is the opposite of persuade. The dissuading may be done by a person or by something else: A bad weather forecast may dissuade a fisherman from going out to sea that day.", explanationCn: "Dissuade 是 persuade（说服）的反义词。劝阻可以由人或某种事物来完成：恶劣的天气预报可能会劝阻渔夫那天出海。" },
+                        { word: "disorient", pronunciation: "/dis-ˈȯr-ē-ˌent/", definition: "To cause to be confused or lost.", cn: "使迷失方向；使迷惑", sentence: "By now the hikers were completely disoriented, and darkness was falling fast.", sentenceCn: "此时徒步旅行者已经完全迷失了方向，天色也很快暗了下来。", explanation: "Orient comes from the word meaning 'to rise' (like the sun). Traditionally, churches were 'oriented' so the altar was at the East end. It's easy for a hiker to become disoriented when an overcast sky hides the sun.", explanationCn: "Orient 来自意为“升起”（如太阳）的词。传统上，教堂是“朝向东方的”（oriented），使得祭坛位于东端。当阴天遮住太阳时，徒步旅行者很容易迷失方向（disoriented）。" },
+                        { word: "discredit", pronunciation: "/dis-ˈkre-dət/", definition: "(1) To cause (someone or something) to seem dishonest or untrue. (2) To damage the reputation of (someone).", cn: "败坏...的名声；使...不可信；质疑", sentence: "His book had been thoroughly discredited by scholars, and his reputation was badly damaged.", sentenceCn: "他的书已被学者们彻底否定，他的名声也严重受损。", explanation: "Since one meaning of credit is 'trust,' discredit means basically 'destroy one's trust.' A scientific study may be discredited if it turns out it was secretly written up by someone paid by a drug company.", explanationCn: "由于 credit 的一个含义是“信任”，discredit 基本上意味着“破坏某人的信任”。如果一项科学研究被发现是由制药公司支付报酬的人秘密撰写的，那么它可能会被质疑（discredited）。" },
+                        { word: "dislodge", pronunciation: "/dis-ˈläj/", definition: "To force out of a place, especially a place of rest, hiding, or defense.", cn: "（强行）逐出；去除；取出", sentence: "Senators are attempting to dislodge the bill from the committee, where the chairman has failed to act on it for five months.", sentenceCn: "参议员们正试图将法案从委员会中“强行取出”，该委员会主席已连续五个月未对其采取行动。", explanation: "A lodge is usually a kind of roominghouse or hotel. Thus, dislodge means removing a person or thing from where it's been staying. You might use a toothpick to dislodge a seed from between your teeth.", explanationCn: "Lodge 通常指一种寄宿处或旅馆。因此，dislodge 意味着将人或物从其停留的地方移走。你可能会用牙签将牙缝中的种子剔除（dislodge）。" }
+                    ]
+                }
+            ]
+        }
+    };
+
+    let currentUnit = 1;
+    let currentSection = 'vocabs';
+    let currentWordIndex = 0;
+
+    // --- INITIALIZATION ---
+    function init() {
+        // Default to Unit 1 and Vocabs section
+        switchUnit(1, true); 
+        // Ensure nav-btn active state is set correctly for the default section
+        document.getElementById('vocabs-btn').classList.add('active');
+    }
+
+    // --- UNIT SWITCHING LOGIC ---
+    // --- UNIT SWITCHING LOGIC ---
+    function switchUnit(unitNumber, isInitialLoad = false) {
+        currentUnit = unitNumber;
+        const unitData = allUnitData[unitNumber];
+        
+        // Update Title
+        document.getElementById('unit-title').textContent = unitData.title;
+
+        // Update button states (修复点：先重置所有按钮)
+        // 1. 获取所有带有 'unit-btn' 类的按钮
+        const allButtons = document.querySelectorAll('.unit-btn');
+        // 2. 遍历每一个按钮，移除 'active' 状态（变蓝）
+        allButtons.forEach(btn => btn.classList.remove('active'));
+        
+        // 3. 只给当前选中的按钮添加 'active' 状态（变红）
+        document.getElementById(`unit${unitNumber}-btn`).classList.add('active');
+
+        // Reset state for new unit
+        currentWordIndex = 0;
+        
+        // Re-render the current active section for the new unit
+        if (!isInitialLoad) {
+            // Find the currently active section (vocabs, flashcards, or practice)
+            const activeSectionId = document.querySelector('.section.active').id;
+            showSection(activeSectionId); 
+        } else {
+            // Initial load only needs to render vocabs
+            renderVocabs();
+        }
+    }
+
+    // --- NAVIGATION LOGIC ---
+    function showSection(id) {
+        currentSection = id;
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(`${id}-btn`).classList.add('active');
+
+        // Render content specific to the selected unit and section
+        if (id === 'vocabs') {
+            renderVocabs();
+        } else if (id === 'flashcards') {
+            updateFlashcard();
+        } else if (id === 'practice') {
+            renderQuiz();
+        }
+    }
+
+
+    // --- RENDER VOCABULARY ---
+    function renderVocabs() {
+        const currentData = allUnitData[currentUnit].data;
+        const container = document.getElementById('vocab-content');
+        let html = '';
+
+        currentData.forEach(section => {
+            html += `
+                <div class="root-section">
+                    <div class="root-header">
+                        <div class="root-title">Root: ${section.root}</div>
+                        <div class="root-desc-box">
+                            <div style="display: flex; align-items: flex-start; margin-bottom: 10px;">
+                                <div class="root-desc">${section.rootMeaning}</div>
+                                <button class="tts-btn" onclick="speak('${section.rootMeaning}')">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                            </div>
+                            <div class="content-cn">${section.rootCn}</div>
+                        </div>
+                    </div>
+            `;
+
+            section.words.forEach(wordObj => {
+                html += `
+                    <div class="word-card">
+                        <div class="word-header">
+                            <div>
+                                <span class="word-title">${wordObj.word}</span>
+                                <span style="color:#999; font-size:0.9rem; margin-left:10px;">${wordObj.pronunciation}</span>
+                            </div>
+                            <button class="tts-btn" onclick="speak('${wordObj.word}')">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                        <div class="word-cn">${wordObj.cn}</div>
+                        <div class="definition-box">"${wordObj.definition}"</div>
+                        
+                        <!-- 例句模块 -->
+                        <div class="example-block">
+                            <div class="label-row">
+                                <span>Example Sentence:</span>
+                                <button class="tts-btn" style="width: 30px; height: 30px;" onclick="speak('${wordObj.sentence}')">
+                                    <i class="fas fa-volume-up fa-xs"></i>
+                                </button>
+                            </div>
+                            <div class="content-text">${wordObj.sentence}</div>
+                            <div class="content-cn">${wordObj.sentenceCn}</div>
+                        </div>
+
+                        <!-- 英文原文解释模块 -->
+                        <div class="explanation-block">
+                            <div class="label-row">
+                                <span>Textbook Explanation:</span>
+                                <button class="tts-btn" style="width: 30px; height: 30px;" onclick="speak('${wordObj.explanation}')">
+                                    <i class="fas fa-volume-up fa-xs"></i>
+                                </button>
+                            </div>
+                            <!-- 严格保留，不可删减 -->
+                            <div class="content-text" style="font-style: italic;">${wordObj.explanation}</div>
+                            <div class="content-cn">中文译文：${wordObj.explanationCn}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+        });
+
+        container.innerHTML = html;
+    }
+
+    // --- FLASHCARDS LOGIC ---
+    function getWordsForCurrentUnit() {
+        return allUnitData[currentUnit].data.flatMap(section => section.words);
+    }
+    
+    function flipCard(card) {
+        card.classList.toggle('flipped');
+    }
+
+    function updateFlashcard() {
+        const allWords = getWordsForCurrentUnit();
+        if (allWords.length === 0) return;
+        
+        // Ensure index is within bounds after unit switch
+        if (currentWordIndex >= allWords.length) {
+            currentWordIndex = 0;
+        }
+
+        const wordObj = allWords[currentWordIndex];
+        document.getElementById('fc-word').textContent = wordObj.word;
+        document.getElementById('fc-cn').textContent = wordObj.cn;
+        document.getElementById('fc-counter').textContent = `${currentWordIndex + 1} / ${allWords.length}`;
+        
+        const card = document.querySelector('.flashcard');
+        card.classList.remove('flipped');
+    }
+
+    function nextCard() {
+        const allWords = getWordsForCurrentUnit();
+        currentWordIndex = (currentWordIndex + 1) % allWords.length;
+        updateFlashcard();
+    }
+
+    function prevCard() {
+        const allWords = getWordsForCurrentUnit();
+        currentWordIndex = (currentWordIndex - 1 + allWords.length) % allWords.length;
+        updateFlashcard();
+    }
+
+    // --- TTS FUNCTION ---
+    function speak(text) {
+        // 检查浏览器是否支持 Speech Synthesis API
+        if (!('speechSynthesis' in window)) {
+            console.warn("Speech Synthesis API not supported in this browser.");
+            // 可以选择在这里给用户一个提示，例如：
+            // alert("您的浏览器不支持语音合成功能。");
+            return;
+        }
+        
+        // 1. 停止任何正在进行的朗读，防止声音重叠
+        window.speechSynthesis.cancel();
+        
+        // 2. 清理文本并创建语音对象
+        // 清理 HTML/CSS 注释和引号，确保朗读准确
+        const cleanText = text
+            .replace(/\\'/g, "'")
+            .replace(/"/g, "'");
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        
+        // 3. 设置语言和语速
+        utterance.lang = 'en-US'; // 确保使用美式英语发音
+        utterance.rate = 0.85;    // 语速：0.85 (略慢于默认的 1.0，更清晰，适合学习)
+        utterance.pitch = 1.0;    // 音高：1.0 (正常)
+
+        // 4. 定义选择语音和播放的逻辑
+        function setVoiceAndSpeak() {
+            const voices = window.speechSynthesis.getVoices();
+            // 尝试寻找一个清晰的美式发音（en-US 或以 en- 开头的）
+            const enUsVoice = voices.find(voice => 
+                voice.lang === 'en-US' || voice.lang.startsWith('en-')
+            );
+            
+            if (enUsVoice) {
+                // 优先使用找到的美式语音
+                utterance.voice = enUsVoice;
+            }
+            
+            // 开始播放
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // 5. 处理语音库加载 (兼容性修复)
+        // 首次加载时 voices 列表可能是空的，需要监听 'voiceschanged' 事件
+        if (window.speechSynthesis.getVoices().length > 0) {
+            setVoiceAndSpeak(); // 如果语音列表已加载，则立即设置
+        } else {
+            // 如果语音列表未加载，则等待加载完毕后再设置
+            window.speechSynthesis.onvoiceschanged = setVoiceAndSpeak;
+        }
+    }
+
+    // --- QUIZ LOGIC (GENERATING QUESTIONS) ---
+    const quizCount = 25; 
+
+    function renderQuiz() {
+        const allWords = getWordsForCurrentUnit();
+        if (allWords.length === 0) return;
+        
+        const container = document.getElementById('quiz-container');
+        let html = '';
+
+        // Randomize the word list for quiz question selection
+        const shuffledWords = [...allWords].sort(() => 0.5 - Math.random());
+        const totalWords = allWords.length;
+
+        // --- Part 1: Multiple Choice (10 Questions) - Word to Definition ---
+        html += `<h4>Part 1: Multiple Choice (Select the correct definition)</h4>`;
+        const mcqWords = shuffledWords.slice(0, Math.min(10, totalWords));
+
+        mcqWords.forEach((q, index) => {
+            const correctAnswer = q.definition;
+            
+            // Create 3 distractors
+            const distractors = allWords
+                .filter(w => w.word !== q.word && w.definition !== correctAnswer)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3)
+                .map(w => w.definition);
+            
+            const options = [correctAnswer, ...distractors].sort(() => 0.5 - Math.random());
+            
+            // Escape single quotes for use in onclick
+            const escapedCorrectAnswer = correctAnswer.replace(/'/g, "\\'");
+            
+            html += `
+                <div class="quiz-card" data-q-type="mcq" data-q-index="${index}">
+                    <div class="question-text">${index + 1}. What is the definition of "${q.word}"?</div>
+                    <div class="options-grid" data-correct-answer="${escapedCorrectAnswer}">
+                        ${options.map(opt => `
+                            <button class="option-btn" onclick="checkMCQ(this, '${opt.replace(/'/g, "\\'")}')">${opt}</button>
+                        `).join('')}
+                    </div>
+                    <div class="feedback"></div>
+                </div>
+            `;
+        });
+        
+        // --- Part 2: Fill in the Blank (5 Questions) - Sentence context ---
+        html += `<h4>Part 2: Fill in the Blank (Complete the sentence)</h4>`;
+        const fillWords = shuffledWords.slice(10, Math.min(15, totalWords));
+        
+        fillWords.forEach((q, index) => {
+            // Replace word in sentence with blank, ensuring no regex special characters
+            const safeWord = q.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(safeWord, "gi");
+            const blankSentence = q.sentence.replace(regex, "______");
+            
+            html += `
+                <div class="quiz-card" data-q-type="fill">
+                    <div class="question-text">${index + 11}. Complete the sentence by typing the missing word:</div>
+                    <div style="margin-bottom:10px; color:#555; font-style:italic;">"${blankSentence}"</div>
+                    <input type="text" class="input-field" placeholder="Type the word..." data-answer="${q.word}">
+                    <button class="fc-btn" onclick="checkFill(this)">Check Answer</button>
+                    <div class="feedback"></div>
+                </div>
+            `;
+        });
+
+        // --- Part 3: Matching (5 Pairs) - Word to Root/Concept ---
+        html += `<h4>Part 3: Matching (Match word to its root or core concept)</h4>`;
+        const matchWords = shuffledWords.slice(15, Math.min(20, totalWords));
+        
+        // Find the root meaning for each word
+        const matchPairs = matchWords.map(item => {
+            // Find the root data for the current word
+            const rootItem = allUnitData[currentUnit].data.find(r => r.words.some(w => w.word === item.word));
+            
+            // Use the first sentence of the root meaning + the root itself
+            let conceptText = rootItem.rootMeaning.split('. ')[0];
+            if (conceptText.length > 50) {
+                 conceptText = rootItem.root + ': ' + rootItem.rootCn.split('。')[0];
+            } else {
+                conceptText += '.';
+            }
+            
+            return {
+                id: item.word,
+                word: item.word,
+                concept: conceptText // Use a concise root concept
+            };
+        });
+
+        html += `<div class="quiz-card" id="matching-game">
+                    <div class="question-text">${mcqWords.length + fillWords.length + 1}-${mcqWords.length + fillWords.length + matchWords.length}. Select a word, then select the sentence that describes its Latin root or core concept.</div>
+                    <div class="matching-container">
+                        <div class="match-col" id="match-words"></div>
+                        <div class="match-col" id="match-concepts"></div>
+                    </div>
+                    <div class="feedback" id="match-feedback"></div>
+                 </div>`;
+
+        container.innerHTML = html;
+
+        // Initialize Matching Game (only if there are words to match)
+        if (matchPairs.length > 0) {
+            initMatchingGame(matchPairs);
+        }
+    }
+
+    // --- QUIZ CHECKING FUNCTIONS ---
+
+    function checkMCQ(btn, selectedOption) {
+        const optionsGrid = btn.parentElement;
+        const feedback = optionsGrid.nextElementSibling;
+        const correctAnswer = optionsGrid.dataset.correctAnswer;
+        const buttons = optionsGrid.querySelectorAll('.option-btn');
+
+        // Clean selected option from escaping
+        const cleanSelectedOption = selectedOption.replace(/\\'/g, "'");
+
+        // Check if already answered (if button is disabled, do nothing)
+        if (btn.classList.contains('correct') || btn.classList.contains('wrong')) {
+             if(btn.classList.contains('wrong') && cleanSelectedOption !== correctAnswer) {
+                 // Allow re-selection if the user got it wrong previously
+                 btn.classList.remove('wrong');
+                 btn.removeAttribute('disabled');
+             }
+        }
+        
+        if (cleanSelectedOption === correctAnswer) {
+            btn.classList.add('correct');
+            feedback.textContent = "Correct! 🎉";
+            feedback.style.color = "green";
+            // Disable all buttons once correct answer is found
+            buttons.forEach(b => b.setAttribute('disabled', ''));
+        } else {
+            btn.classList.add('wrong');
+            feedback.textContent = "Incorrect. Try again!";
+            feedback.style.color = "red";
+            // Disable the wrong choice until corrected
+            btn.setAttribute('disabled', '');
+        }
+    }
+
+    function checkFill(btn) {
+        const card = btn.parentElement;
+        const input = card.querySelector('input');
+        const feedback = card.querySelector('.feedback');
+        const answer = input.dataset.answer.toLowerCase();
+        const userAnswer = input.value.trim().toLowerCase();
+
+        if (!userAnswer) {
+            feedback.textContent = "Please enter an answer.";
+            feedback.style.color = "orange";
+            return;
+        }
+
+        if (userAnswer === answer) {
+            input.style.borderColor = "green";
+            input.disabled = true;
+            btn.disabled = true;
+            feedback.textContent = "Correct! 🎉";
+            feedback.style.color = "green";
+        } else {
+            input.style.borderColor = "red";
+            feedback.textContent = `Incorrect. Hint: The word is "${answer}".`;
+            feedback.style.color = "red";
+        }
+    }
+
+    // --- MATCHING GAME LOGIC ---
+    let selectedWord = null;
+    let selectedConcept = null;
+
+    function initMatchingGame(pairs) {
+        const wordCol = document.getElementById('match-words');
+        const conceptCol = document.getElementById('match-concepts');
+        
+        // Clear previous content
+        wordCol.innerHTML = '';
+        conceptCol.innerHTML = '';
+        selectedWord = null;
+        selectedConcept = null;
+
+        // Shuffle concepts for the right column
+        const shuffledConcepts = [...pairs].sort(() => 0.5 - Math.random());
+
+        pairs.forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'match-item';
+            div.textContent = p.word;
+            div.dataset.id = p.id;
+            div.dataset.type = 'word';
+            div.onclick = () => selectMatchItem(div, 'word');
+            wordCol.appendChild(div);
+        });
+
+        shuffledConcepts.forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'match-item';
+            div.textContent = p.concept;
+            div.dataset.id = p.id;
+            div.dataset.type = 'concept';
+            div.onclick = () => selectMatchItem(div, 'concept');
+            conceptCol.appendChild(div);
+        });
+    }
+
+    function selectMatchItem(el, type) {
+        if (el.classList.contains('matched')) return;
+
+        // Clear previous selection in same column
+        const col = type === 'word' ? document.getElementById('match-words') : document.getElementById('match-concepts');
+        col.querySelectorAll('.match-item').forEach(item => item.classList.remove('selected'));
+        
+        el.classList.add('selected');
+
+        if (type === 'word') selectedWord = el;
+        if (type === 'concept') selectedConcept = el;
+
+        // Check for match
+        if (selectedWord && selectedConcept) {
+            const feedback = document.getElementById('match-feedback');
+            if (selectedWord.dataset.id === selectedConcept.dataset.id) {
+                // Match!
+                selectedWord.classList.remove('selected');
+                selectedConcept.classList.remove('selected');
+                selectedWord.classList.add('matched');
+                selectedConcept.classList.add('matched');
+                selectedWord = null;
+                selectedConcept = null;
+                feedback.textContent = "Match found! 🎉";
+                feedback.style.color = "green";
+            } else {
+                // No match - reset selections
+                feedback.textContent = "Not a match. Try again.";
+                feedback.style.color = "red";
+                setTimeout(() => {
+                    if(selectedWord) selectedWord.classList.remove('selected');
+                    if(selectedConcept) selectedConcept.classList.remove('selected');
+                    selectedWord = null;
+                    selectedConcept = null;
+                    feedback.textContent = "";
+                }, 800);
+            }
+        }
+    }
+
+    // Run init
+    window.onload = init;
+
+</script>
+
+</body>
+</html>
